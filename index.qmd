@@ -1,3 +1,5 @@
 # Preface {.unnumbered}
 
-This book is currently being written for the course STAT201.
+This book is developed for the course STAT201 (Introduction to programming for data science).
+
+Please feel free to let the instructors know in case of any typos/mistakes/general feedback in this book.
