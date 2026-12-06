@@ -4,7 +4,7 @@ format:
   html:
     toc: true
     self-contained: true
-editor_options: 
+editor_options:
   chunk_output_type: console
 ---
 
@@ -25,6 +25,39 @@ odd_even <- function(intgr) {
 odd_even(3)
 ```
 
+::: {.callout-note}
+## Comparison with Python
+
+Here is the same function written in Python, as in the Python chapter on functions:
+
+```python
+def odd_even(intgr):
+    if intgr % 2 == 0:
+        print("even")
+    else:
+        print("odd")
+
+odd_even(3)
+```
+
+| | R | Python |
+|---|---|---|
+| Keyword | `function()` | `def` |
+| Naming the function | The function is assigned to a name with `<-`, like any other object: `odd_even <- function(intgr)` | The name comes right after `def`: `def odd_even(intgr):` |
+| Where the body starts and ends | Curly braces `{ }` | A colon `:`, then indentation; the body ends where the indentation stops |
+| Role of indentation | Only for readability; R ignores it | Required; it is part of the syntax |
+| `if` condition | Parentheses are required: `if (intgr %% 2 == 0)` | No parentheses needed: `if intgr % 2 == 0:` |
+| Remainder (modulo) operator | `%%` | `%` |
+| Printing `"odd"` | Displays `[1] "odd"` | Displays `odd` |
+
+A few points are worth noting:
+
+- **In R, a function is an object.** `function(intgr) {...}` creates a function, and `<-` saves it under the name `odd_even`, exactly as `x <- 5` saves a number under the name `x`. Python's `def` defines the function and names it in one step.
+- **Indentation means nothing to R.** In the R code above, `print("odd")` is indented by an extra two spaces, and the code still runs. In Python, inconsistent indentation causes an `IndentationError` or changes which lines belong to the function. R code should still be indented consistently, because it makes the code easier to read.
+- **Where `else` goes.** In R, `else` should be on the same line as the closing brace of the `if` block (`} else {`). If `else` starts a new line, R may treat the `if` statement as already finished and report an error, for example when the code is run line by line in the console.
+- **Both languages need parentheses to call a function,** even when it takes no arguments: `f()` in both. Typing the name without parentheses (`odd_even`) runs nothing. R prints the function's code, and Python prints something like `<function odd_even at 0x...>`.
+:::
+
 
 ### Practice exercise
 
@@ -36,16 +69,123 @@ prime <- function(a, b) {
   prime_numbers <- c()
   for (number in a:b) {
     prime = 1
-    
+
     for (factor in 2:(number - 1)) {
       if (number %% factor == 0) {
         prime = 0
       }
     }
-    
+
     if (prime == 1) prime_numbers <- c(prime_numbers, number)
   }
   return(prime_numbers)
 }
 prime(40, 60)
 ```
+
+::: {.callout-note}
+## Comparison with Python
+
+Here is a Python version of the R function above. Unlike the solution in the Python chapter, it *returns* the prime numbers instead of printing them:
+
+```python
+def prime(a, b):
+    prime_numbers = []
+    for number in range(a, b + 1):
+        is_prime = True
+        for factor in range(2, number):
+            if number % factor == 0:
+                is_prime = False
+                break
+        if is_prime:
+            prime_numbers.append(number)
+    return prime_numbers
+
+prime(40, 60)    # [41, 43, 47, 53, 59]
+```
+
+| | R | Python |
+|---|---|---|
+| Empty collection to start with | `c()` (an empty vector) | `[]` (an empty list) |
+| Adding an element | `prime_numbers <- c(prime_numbers, number)` | `prime_numbers.append(number)` |
+| Whole numbers from `a` to `b` | `a:b` includes `b` | `range(a, b)` stops before `b`, so `range(a, b + 1)` is needed to include it |
+| `for` loop header | `for (number in a:b) {` | `for number in range(a, b + 1):` |
+| `if` with a single statement | Can go on one line without braces: `if (prime == 1) prime_numbers <- ...` | Can go on one line after the colon: `if is_prime: prime_numbers.append(number)` |
+| Returning a value | `return()` is a function, so the parentheses are required: `return(prime_numbers)` | `return` is a statement, so parentheses are optional: `return prime_numbers` |
+| Leaving a loop early | `break` | `break` |
+| Skipping to the next iteration | `next` | `continue` |
+| True/false values | `TRUE` / `FALSE` (or `T` / `F`) | `True` / `False` |
+
+Note: the R function uses `1` and `0` as flags, and the Python version uses `True` and `False`. Both work in both languages, but logical values make the intent clearer (`is_prime <- TRUE` in R).
+:::
+
+::: {.callout-tip}
+## Implicit return in R
+
+If an R function has no `return()`, it returns the value of the **last expression it evaluated**. So the last line of `prime()` could have been just `prime_numbers`:
+
+```r
+prime <- function(a, b) {
+  ...
+  prime_numbers      # same as return(prime_numbers)
+}
+```
+
+Python works differently. A function without a `return` statement returns `None`. If the last line of the Python function were just `prime_numbers`, it would do nothing, and `prime(40, 60)` would return `None`.
+
+Many R programmers use the implicit return and keep `return()` for exiting a function early. Both styles are correct.
+:::
+
+::: {.callout-warning}
+## Pitfall: `a:b` counts down when `b < a`
+
+In R, `5:2` gives `5 4 3 2`. It counts *down*. Python's `range(5, 2)` gives an empty sequence. This difference causes bugs when R code is translated directly from Python.
+
+The function `prime()` above runs into this for small numbers. Try `prime(1, 10)`:
+
+- For `number = 2`, the inner loop runs over `2:1`, which is `2 1`. Since `2 %% 2 == 0`, the number 2 is wrongly marked as not prime.
+- For `number = 1`, the inner loop runs over `2:0`, which is `2 1 0`. `1 %% 0` is `NaN`, so `if (NaN == 0)` stops with the error *missing value where TRUE/FALSE needed*.
+
+The Python version does not have the first problem, because `range(2, 2)` is empty, and Python handles the number 2 correctly without any special case. One way to fix the R function is to skip numbers less than 2, and to loop over `seq_len(number - 2) + 1`. That gives `2, 3, ..., number - 1`, and an empty sequence when `number` is 2:
+
+```r
+prime <- function(a, b) {
+  prime_numbers <- c()
+  for (number in a:b) {
+    if (number < 2) next                       # 0 and 1 are not prime
+    is_prime <- TRUE
+    for (factor in seq_len(number - 2) + 1) {  # 2, 3, ..., number - 1
+      if (number %% factor == 0) {
+        is_prime <- FALSE
+        break                                  # no need to check further
+      }
+    }
+    if (is_prime) prime_numbers <- c(prime_numbers, number)
+  }
+  prime_numbers
+}
+```
+:::
+
+
+## Summary: R vs. Python function syntax
+
+The table below lists the function concepts covered in the Python chapter, with the R equivalent for each.
+
+| Concept | R | Python |
+|---|---|---|
+| Define a function | `f <- function(x) { ... }` | `def f(x):` followed by an indented body |
+| Function with no parameters | `f <- function() { ... }` | `def f():` |
+| Call a function | `f(3)` | `f(3)` |
+| Default value for a parameter | `f <- function(x = 0) { ... }` | `def f(x=0):` |
+| Multiple parameters | `f <- function(x, y) { ... }` | `def f(x, y):` |
+| Call with named arguments | `f(y = 2, x = 1)` | `f(y=2, x=1)` |
+| Return a value | `return(x)`, or the last expression | `return x` (without `return`, the function returns `None`) |
+| Return several values | Usually a list: `return(list(mean = m, sd = s))` | Usually a tuple: `return m, s` |
+| Missing a required argument | Error only when the argument is used: *argument "x" is missing, with no default* | Error as soon as the function is called: *missing 1 required positional argument* |
+| Local variables | Variables created inside a function are local | Variables created inside a function are local |
+| Change a global variable from inside a function | `<<-` (generally best avoided) | The `global` keyword (generally best avoided) |
+| Short anonymous function | `function(x) x^2`, or `\(x) x^2` (R 4.1 and later) | `lambda x: x**2` |
+| Load a library | `library(dplyr)` | `import numpy as np` |
+| Call a function from a library without loading it | `dplyr::filter()` | Not possible without an import; after importing, `np.arange()` |
+| Help for a function | `?round` or `help(round)` | `help(round)` |
