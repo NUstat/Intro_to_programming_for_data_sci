@@ -1,20 +1,23 @@
 ---
-title: "R: Variables, expression and statements"
+title: "R: Variables, expressions and statements"
 format:
   html:
     toc: true
-    self-contained: true
-editor_options: 
+editor_options:
   chunk_output_type: console
 ---
 
 ## Style guide
 
-We will use the [tidyverse style guide](https://style.tidyverse.org/index.html) for styling R code. 
+We will use the [tidyverse style guide](https://style.tidyverse.org/index.html) for styling R code. For example, the guide recommends:
 
-## Data Types
+- `<-` for assigning values to variables (see [Assignment statements](#assignment-statements) below)
+- lowercase variable names, with words separated by underscores, such as `annual_income`
+- spaces around operators, as in `x + 1`, and after commas, as in `round(x, 2)`
 
-Some of the commonly used objects in R are numbers - integer and double (or numeric), character and logical (TRUE/FALSE). The data type of the object can be identified using the in-built R function `class()` or `typeof()`. For example, see the following objects and their types:
+## Data types
+
+Some of the commonly used data types in R are numbers (integer and double), character (text) and logical (`TRUE`/`FALSE`). The data type of an object can be identified using the built-in R functions `class()` or `typeof()`. For example, see the following objects and their types:
 
 ```{r}
 class(4)
@@ -56,83 +59,582 @@ class(TRUE)
 typeof(FALSE)
 ```
 
+**`class()` vs `typeof()`:** `typeof()` gives the *storage type*: how R stores the value in memory. `class()` gives the kind of object, which decides how R functions treat it. For simple values the two are similar, except that numbers have the class `"numeric"` and the type `"double"` or `"integer"`. They differ more for complex objects. For example, the built-in dataset `mtcars` is stored as a list, but its class is `"data.frame"`:
+
+```{r}
+typeof(mtcars)
+class(mtcars)
+```
+
+Most of the time, `class()` is the more useful of the two.
+
+### Why is `4` a double in R?
+
+In R, a number such as `4` or `4.4` is a *double*: a number that can have a decimal part. To create an integer, add `L` after the number, as in `4L`.
+
+```{r}
+is.integer(4)
+is.integer(4L)
+```
+
+R uses doubles by default because most data analysis works with measurements, such as weights, prices and temperatures, which are not whole numbers. A double can also store any whole number up to about $9 \times 10^{15}$ exactly, which covers most counts.
+
+There are two reasons to know the difference.
+
+**1. Integers in R are limited in size.** The largest integer is about 2.1 billion. Going beyond it gives `NA` (a missing value), with a warning:
+
+```{r}
+.Machine$integer.max
+.Machine$integer.max + 1L
+```
+
+**2. Doubles are often approximations.** A double is stored in binary with about 15 to 17 significant digits. Most decimal fractions, such as 0.1, cannot be stored exactly, so small errors can appear:
+
+```{r}
+0.1 + 0.2 == 0.3
+print(0.1 + 0.2, digits = 17)
+```
+
+To compare doubles, check whether they are *nearly* equal with `all.equal()`, wrapped in `isTRUE()` to get a single `TRUE` or `FALSE`:
+
+```{r}
+isTRUE(all.equal(0.1 + 0.2, 0.3))
+```
+
+::: {.callout-note}
+## Comparison with Python
+
+| | R | Python |
+|---|---|---|
+| Type of `4` | double (class `"numeric"`) | `int` |
+| Creating an integer | `4L` | `4` |
+| Type of `4.4` | double | `float` |
+| Text | `"character"` | `str` |
+| True/false | `TRUE` / `FALSE` (logical) | `True` / `False` (`bool`) |
+| Finding the type | `class()`, `typeof()` | `type()` |
+| Largest integer | about 2.1 billion; larger gives `NA` | unlimited |
+
+Python treats a whole number as an integer by default, and R treats it as a double. In both languages, `0.1 + 0.2 == 0.3` is false, for the same reason. Python compares decimals with `math.isclose()`, and R with `all.equal()`.
+:::
+
+### Missing values: `NA`, `NULL` and `NaN`
+
+Real datasets often have missing values, and R has special values for them:
+
+- **`NA`** ("not available") means a value is missing. For example, a survey respondent who skipped a question.
+- **`NULL`** means *nothing at all*: an empty object, with length 0.
+- **`NaN`** ("not a number") is the result of an undefined calculation, such as `0/0`.
+
+`NA` spreads through calculations: if a value is unknown, any result that depends on it is unknown too.
+
+```{r}
+NA + 1
+mean(c(4, NA, 6))
+```
+
+Many functions have an argument `na.rm` that removes the missing values first:
+
+```{r}
+mean(c(4, NA, 6), na.rm = TRUE)
+```
+
+To check whether a value is missing, use `is.na()`. The comparison `x == NA` does not work, because comparing anything to an unknown value gives an unknown result:
+
+```{r}
+x <- NA
+x == NA
+is.na(x)
+```
+
+The other special values behave like this:
+
+```{r}
+0 / 0
+1 / 0
+length(NULL)
+```
+
+::: {.callout-note}
+## Comparison with Python
+
+Python's closest equivalent to `NULL` is `None`. Plain Python has no `NA`. Missing values in data are handled by libraries such as Pandas, which you'll use in STAT303-1. Pandas uses `NaN` as its missing-value marker. And unlike R's `mean()`, Pandas skips missing values by default.
+:::
+
 ## Variable names
 
-We have the following rules for a R variable name:
+We have the following rules for an R variable name:
 
--   A variable name must start with a letter and can be a combination of letters, digits, period(.) and underscore(\_). If it starts with period(.), it cannot be followed by a digit.
--   A variable name cannot start with a number or underscore (\_)
--   Variable names are case-sensitive (age, Age and AGE are three different variables)
--   Reserved words cannot be used as variables (TRUE, FALSE, NULL, if...)
+-   A variable name can be a combination of letters, digits, period (`.`) and underscore (`_`).
+-   A variable name must start with a letter or a period. If it starts with a period, the period cannot be followed by a digit. So `.x` is valid, but `.2x` is not.
+-   A variable name cannot start with a digit or an underscore.
+-   Variable names are case-sensitive (`age`, `Age` and `AGE` are three different variables).
+-   Reserved words cannot be used as variable names. These are `if`, `else`, `repeat`, `while`, `function`, `for`, `in`, `next`, `break`, `TRUE`, `FALSE`, `NULL`, `Inf`, `NaN`, `NA`, `NA_integer_`, `NA_real_`, `NA_character_` and `NA_complex_`. Run `?Reserved` to see the list.
 
-## Converting datatypes
+For example, `salary`, `text10`, `annual_income` and `.hidden` are valid names. `10text`, `_salary` and `salary%` are not.
 
-Sometimes a value may have a datatype that is not suitable for using it. For example, consider the variable called `annual_income` in the code below:
+A name that breaks these rules can still be used if it is surrounded by backticks, as in `` `monthly salary` <- 5000 ``. You'll see this in data, where column names often contain spaces. However, names that follow the rules are much easier to work with.
+
+**Avoid the names of built-in functions,** such as `c`, `mean`, `sum`, `data` and `t`. R usually still finds the function, but code that uses the same name for a variable and a function is confusing to read.
+
+::: {.callout-note}
+## Comparison with Python
+
+The rules are almost the same in both languages, with two differences. In R, a name can contain periods, as in `annual.income`, but in Python a period is not allowed in a name. And in Python, a name can start with an underscore, but not in R. Many older R functions use periods in their names, such as `is.na()` and `as.numeric()`. The tidyverse style guide recommends underscores for your own names.
+:::
+
+## Assignment statements
+
+Values are assigned to variables with the assignment operator `<-`, as recommended by the style guide. (In RStudio, the shortcut *Alt + -* types it.)
 
 ```{r}
-annual_income = "80000"
+income <- 80000
+income <- income + 5000
+income
 ```
 
-Suppose we wish to divide `annual_income` by 12 to get the monthly income. We cannot use the variable `annual_income` directly as its datatype is a string and not a number. Thus, numerical operations cannot be performed on the variable `annual_income`.
+As in Python, the right-hand side is evaluated first, and then the result is stored in the variable on the left. So the second line takes the current value of `income`, adds 5000, and stores the result back in `income`.
 
-We’ll need to convert annual_income to an integer. For that we will use the R’s in-built as.integer() function:
+R also accepts `=` for assignment, and `->`, which assigns to the right:
 
 ```{r}
-annual_income = as.integer(annual_income)
-monthly_income = annual_income/12
-print(paste0("monthly income = ", monthly_income))
+tax_rate = 0.15      # also works, but the style guide prefers <-
+0.2 -> bonus_rate    # works, but rarely used
 ```
 
-Similarly, datatypes can be converted from one type to another using in-built R functions as shown below:
+The reason to prefer `<-` is that `=` has a second meaning in R: it names the arguments in a function call, as in `round(3.14159, digits = 2)`. Using `<-` for assignment and `=` only for arguments keeps the two uses distinct.
+
+::: {.callout-note}
+## Comparison with Python
+
+Python uses only `=` for assignment. Python also has augmented assignment, such as `x += 1`, which R does not have. In R, write `x <- x + 1`.
+:::
+
+## Statements and expressions
+
+An **expression** is a piece of code that produces a value, such as `3 + 5` or `sqrt(16)`. When an expression is run on its own, R displays its value:
 
 ```{r}
-#Converting integer to character
+3 + 5
+```
+
+An assignment is a **statement**: it stores a value, and R displays nothing. To assign a value and display it at the same time, put the assignment in parentheses:
+
+```{r}
+x <- 3 + 5        # nothing is displayed
+(x <- 3 + 5)      # the value is displayed
+```
+
+The `[1]` at the start of the output means that the line starts with the first element. In R, even a single number is a *vector* (a sequence of values) of length 1. When a long vector is printed over several lines, each line starts with the position of its first element:
+
+```{r}
+1:30
+```
+
+In R, even `if` statements produce a value, so their result can be assigned to a variable:
+
+```{r}
+x <- 5
+sign_of_x <- if (x > 0) "positive" else "not positive"
+sign_of_x
+```
+
+## Arithmetic operators
+
+The arithmetic operators in R are:
+
+| Operator | Operation | Example | Result |
+|---|---|---|---|
+| `^` | Exponent | `2 ^ 3` | `8` |
+| `*` | Multiplication | `7 * 2` | `14` |
+| `/` | Division | `7 / 2` | `3.5` |
+| `%/%` | Integer division (divide, and round down) | `7 %/% 2` | `3` |
+| `%%` | Remainder | `7 %% 2` | `1` |
+| `+` | Addition | `7 + 2` | `9` |
+| `-` | Subtraction | `7 - 2` | `5` |
+
+```{r}
+7 %/% 2
+7 %% 2
+```
+
+### Order of operations
+
+When an expression has several operators, R evaluates them in this order:
+
+1. `^` (exponent)
+2. `-` used as a negative sign, as in `-x`
+3. `:` (sequences, such as `1:5`)
+4. `%%` and `%/%`
+5. `*` and `/`, from left to right
+6. `+` and `-`, from left to right
+
+For example:
+
+```{r}
+2 + 3 %% 4 * 2
+```
+
+Here, `3 %% 4` is evaluated first, giving 3. Then `3 * 2` gives 6, and finally `2 + 6` gives 8. As in mathematics, `-2^2` means `-(2^2)`:
+
+```{r}
+-2^2
+```
+
+Note that `%%` and `%/%` are evaluated *before* `*` and `/`:
+
+```{r}
+2 * 5 %% 3
+```
+
+This is `2 * (5 %% 3)`, which is `2 * 2 = 4`.
+
+::: {.callout-warning}
+## Pitfall: `1:n-1`
+
+The `:` operator is evaluated before arithmetic. So `1:n-1` means `(1:n) - 1`, which subtracts 1 from every element. It does **not** mean `1:(n-1)`:
+
+```{r}
+n <- 5
+1:n-1
+1:(n-1)
+```
+
+Similarly, `1:3*2` gives `2 4 6`, not `1 2 3 4 5 6`. When in doubt, use parentheses.
+:::
+
+::: {.callout-note}
+## Comparison with Python
+
+| | R | Python |
+|---|---|---|
+| Exponent | `^` (`**` also works) | `**` |
+| Integer division | `%/%` | `//` |
+| Remainder | `%%` | `%` |
+| Order of `%%` and `*` | `%%` first: `2 * 5 %% 3` is 4 | left to right: `2 * 5 % 3` is 1 |
+
+The same-looking expression can give different answers in the two languages. In Python, `*`, `/`, `//` and `%` have the same precedence and are evaluated from left to right. In R, `%%` and `%/%` come before `*` and `/`. Parentheses make code correct in both languages.
+:::
+
+## Converting data types
+
+Sometimes a value may have a data type that is not suitable for using it. For example, consider the variable called `annual_income` in the code below:
+
+```{r}
+annual_income <- "80000"
+```
+
+Suppose we wish to divide `annual_income` by 12 to get the monthly income. We cannot use the variable `annual_income` directly, as its data type is character (text), not a number. Thus, numerical operations cannot be performed on the variable `annual_income`:
+
+```{r}
+#| error: true
+annual_income / 12
+```
+
+We'll need to convert `annual_income` to a number. For that we will use R's built-in `as.numeric()` function:
+
+```{r}
+annual_income <- as.numeric(annual_income)
+monthly_income <- annual_income / 12
+print(paste("monthly income =", monthly_income))
+```
+
+Similarly, data types can be converted from one type to another using built-in R functions as shown below:
+
+```{r}
+# Converting a number to character
 as.character(9)
 ```
 
 ```{r}
-#Converting character to numeric
-as.numeric('9.4')
+# Converting character to numeric
+as.numeric("9.4")
 ```
 
 ```{r}
-#Converting logical to integer
-as.numeric(FALSE)
+# Converting logical to integer
+as.integer(FALSE)
 ```
 
-Note that any non-zero numeric value, if converted to the 'logical' datatype, will return `TRUE`, while converting 0 to the 'logical' datatype will return `FALSE`. Only numeric values can be converted to the 'logical' datatype.
+```{r}
+# Converting a double to integer
+as.integer(4.9)
+```
+
+Note that `as.integer()` *cuts off* the decimal part. It does not round. To round to the nearest whole number, use `round()`:
 
 ```{r}
-# Converting integer to logical
+round(4.9)
+```
+
+**Converting to logical:** Any non-zero number, if converted to the logical data type, gives `TRUE`, while 0 gives `FALSE`:
+
+```{r}
 as.logical(40)
-```
-
-```{r}
-# Converting integer to logical
 as.logical(0)
-```
-
-```{r}
-# Converting integer to logical
 as.logical(-30.1)
 ```
 
-Sometimes, conversion of a value may not be possible. For example, it is not possible to convert the variable greeting defined below to a number:
+Text can also be converted to logical, but only the words `"TRUE"`, `"true"`, `"True"`, `"T"`, `"FALSE"`, `"false"`, `"False"` and `"F"` are recognized. Any other text gives `NA`:
 
 ```{r}
-greeting = "hello"
+as.logical("TRUE")
+as.logical("yes")
 ```
 
-However, strings can be concatenated using the `paste0()` function:
+Logical values also behave like the numbers 1 and 0 in calculations. This is useful for counting: `sum()` of a logical vector counts the `TRUE` values.
 
 ```{r}
+TRUE + TRUE
+sum(c(TRUE, FALSE, TRUE, TRUE))
+```
+
+**When conversion is not possible:** Sometimes, conversion of a value is not possible. For example, the text `"hello"` cannot be converted to a number. R does not stop with an error. Instead, it gives `NA`, with a warning:
+
+```{r}
+greeting <- "hello"
+as.numeric(greeting)
+```
+
+Don't ignore this warning: the `NA` will spread through any calculation that uses it.
+
+::: {.callout-note}
+## Comparison with Python
+
+| | R | Python |
+|---|---|---|
+| Text to number | `as.numeric("9.4")` | `float("9.4")` |
+| Text to integer | `as.integer("80000")` | `int("80000")` |
+| `"4.5"` to integer | `as.integer("4.5")` gives `4` | `int("4.5")` gives a `ValueError` |
+| Number to text | `as.character(9)` | `str(9)` |
+| Conversion not possible | `NA`, with a warning | `ValueError`, and the program stops |
+
+R is more lenient than Python: it converts what it can, and warns about the rest. This is convenient when converting a whole column of data, where a few bad values should not stop the analysis. However, problems can go unnoticed, so always check for warnings and `NA`s after converting data.
+:::
+
+## Strings
+
+Strings (text) can be joined with the `paste()` and `paste0()` functions. `paste()` puts a space between the pieces, and `paste0()` puts nothing:
+
+```{r}
+paste("hello", "there!")
 paste0("hello", " there!")
 ```
 
-R’s in-built readline() function can be used to accept an input from the user. For example, suppose we wish the user to input their age:
+Unlike Python, R does not allow arithmetic operators on strings. For example, `"5" * 3` is an error in R, while in Python it gives `"555"`:
 
 ```{r}
-age = readline("Enter your age:")
+#| error: true
+"5" * 3
 ```
 
-The entered value is stored in the variable `age` and can be used for computation.
+### Formatting numbers for printing
+
+The function `sprintf()` puts values into a string, with control over how numbers are displayed. In the string, `%.2f` is replaced by a number with 2 decimal places, `%d` by an integer, and `%s` by text:
+
+```{r}
+sprintf("monthly income = %.2f", monthly_income)
+sprintf("%s earns %.2f per month", "Maria", monthly_income)
+```
+
+To add commas between thousands, use `formatC()`:
+
+```{r}
+formatC(monthly_income, format = "f", digits = 2, big.mark = ",")
+```
+
+As in Python, formatting only changes how a number is displayed. The value stored in the variable is unchanged.
+
+::: {.callout-note}
+## Comparison with Python
+
+Python's f-strings, such as `f"monthly income = {monthly_income:.2f}"`, do the same job as `sprintf()`. The `glue` package gives R a similar syntax: `glue("monthly income = {round(monthly_income, 2)}")`.
+:::
+
+## User input
+
+R's built-in `readline()` function can be used to accept an input from the user. For example, suppose we wish the user to input their age:
+
+```{r}
+#| eval: false
+age <- readline("Enter your age: ")
+```
+
+As with Python's `input()`, the value entered is always stored as **text**, even if the user types a number. To use it in a calculation, convert it first:
+
+```{r}
+#| eval: false
+age <- as.numeric(readline("Enter your age: "))
+age + 10
+```
+
+Note that `readline()` only waits for input in an *interactive* session, such as the RStudio console. When a document is rendered with Quarto, `readline()` does not wait, and returns an empty string `""`. That is why the code above is not run in this book.
+
+## Commenting code
+
+As in Python, the `#` symbol starts a comment: R ignores everything after the `#` on that line. R has no special syntax for comments spanning several lines; start each line with `#`. In RStudio, *Ctrl + Shift + C* (*Cmd + Shift + C* on a Mac) comments or uncomments all the selected lines.
+
+```{r}
+# Computing the number of lecture hours in the course
+10 * 3 * (5 / 6)
+```
+
+## Programming errors
+
+As in Python, there are three types of errors:
+
+**Syntax errors** occur when the code breaks the rules of the language. For example, a variable name cannot start with a digit:
+
+```{r}
+#| eval: false
+9value <- 2
+#> Error: unexpected symbol in "9value"
+```
+
+**Run-time errors** occur when the code is written correctly, but cannot be carried out, for example because a variable doesn't exist:
+
+```{r}
+#| error: true
+multiplication_result <- y * 4
+```
+
+**Semantic (logic) errors** occur when the code runs without any error, but does not do what was intended. For example, this code is meant to compute the average of 3 and 5, which is 4:
+
+```{r}
+3 + 5 / 2
+```
+
+Division is done before addition, so the result is 3 + 2.5 = 5.5. The correct code is `(3 + 5) / 2`.
+
+R also has **warnings**, which Python programs rarely show for basic operations. A warning means R ran the code, but something may be wrong, such as the `NA` from `as.numeric("hello")` above. Treat warnings as possible semantic errors, and check them.
+
+## Practice exercises
+
+### Practice exercise 1
+
+What is the class of each of the following values?
+
+1. `"This is FALSE"`
+2. `1000`
+3. `1000L`
+4. `65.65`
+5. `FALSE`
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+1. `"character"`: the quotation marks make it text.
+2. `"numeric"`: whole numbers are doubles by default in R.
+3. `"integer"`: the `L` makes it an integer.
+4. `"numeric"`
+5. `"logical"`
+
+Check each one with `class()`.
+:::
+
+### Practice exercise 2
+
+Which of the following variable names are valid in R?
+
+1. `var.name`
+2. `var9name`
+3. `_varname`
+4. `.9var`
+5. `varname*`
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+1. Valid: periods are allowed in R names. (This name would be invalid in Python.)
+2. Valid.
+3. Invalid: an R name cannot start with an underscore. (This name would be valid in Python.)
+4. Invalid: a name starting with a period cannot have a digit next.
+5. Invalid: `*` is not allowed in a name.
+:::
+
+### Practice exercise 3
+
+What is the result of each expression? Work it out by hand, then check in R.
+
+1. `1 %% 2^3 * 2 + 1`
+2. `2 * 7 %/% 2`
+3. `1:4 * 2`
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+1. `3`: first `2^3` = 8, then `1 %% 8` = 1, then `1 * 2` = 2, and finally `2 + 1` = 3.
+2. `6`: `%/%` is evaluated before `*`, so this is `2 * (7 %/% 2)` = `2 * 3`. (In Python, `2 * 7 // 2` is evaluated from left to right, giving `14 // 2` = 7.)
+3. `2 4 6 8`: `1:4` is evaluated first, and then each element is multiplied by 2.
+:::
+
+### Practice exercise 4
+
+What does each line give? Which lines give a warning?
+
+1. `as.integer("42")`
+2. `as.integer("42.9")`
+3. `as.numeric("forty-two")`
+4. `as.logical("yes")`
+5. `mean(c(10, NA, 20))`
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+1. `42`
+2. `42`: the decimal part is cut off.
+3. `NA`, with the warning *NAs introduced by coercion*.
+4. `NA`: `"yes"` is not one of the recognized words. (No warning is given.)
+5. `NA`: the mean of values that include a missing value is unknown. Use `mean(c(10, NA, 20), na.rm = TRUE)` to get 15.
+:::
+
+### Practice exercise 5
+
+The formula for computing the final amount if one is earning compound interest is given by:
+$$A = P\bigg(1+\frac{r}{n}\bigg)^{nt},$$
+
+where *P* is the principal amount (initial investment), *r* is the annual nominal interest rate, *n* is the number of times the interest is computed per year, and *t* is the number of years.
+
+Write R code that assigns the principal amount of \$10000 to `P`, 12 to `n`, and the interest rate of 8% to `r`. Then ask the user for the number of years `t` with `readline()`, and print the final amount after `t` years with 2 decimal places. What is the amount if the user enters 4?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+#| eval: false
+P <- 10000
+n <- 12
+r <- 0.08
+t <- as.numeric(readline("Enter the number of years: "))
+A <- P * (1 + r / n)^(n * t)
+sprintf("The final amount after %d years is $%.2f", t, A)
+```
+
+For `t = 4`, the final amount is **$13,756.66**. `as.numeric()` is needed because `readline()` returns text. In `sprintf()`, `%d` works for `t` because it holds a whole number. For a value like 4.5, use `%g` instead.
+
+The code with `t` assigned directly, so it can run in this book:
+
+```{r}
+P <- 10000
+n <- 12
+r <- 0.08
+t <- 4
+A <- P * (1 + r / n)^(n * t)
+sprintf("The final amount after %d years is $%.2f", t, A)
+```
+:::
+
+### Practice exercise 6
+
+We wish to compute the tax on an income of 2000 at a tax rate of 8%. Identify the type of error in each line: syntax, run-time or semantic.
+
+1. `tax <- 0.08 * Income` (where the variable is named `income`)
+2. `tax <- 0.08 x income`
+3. `tax <- 0.08 ^ income`
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+1. **Run-time error:** names are case-sensitive, so `Income` is not found.
+2. **Syntax error:** `x` is not an operator. Multiplication is written with `*`.
+3. **Semantic error:** the code runs, but raises 0.08 to the power 2000 instead of multiplying. The result is `0`, with no error.
+:::
