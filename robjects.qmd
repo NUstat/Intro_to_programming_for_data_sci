@@ -1,32 +1,56 @@
 ---
 title: "R: Objects"
 format:
-    html:
-      toc: true
-      self-contained: true
-editor_options: 
+  html:
+    toc: true
+editor_options:
   chunk_output_type: console
 ---
 
+This chapter covers the main R objects for storing several values together: atomic vectors, matrices and lists. It ends with a preview of data frames, which are built from them.
+
 ## Atomic vectors
 
-An atomic vector in R is a vector containing objects of the same datatype. If the objects are not of the same datatype, then they are coerced to be of the same datatype. It is defined using the keyword `c()`.
+An atomic vector in R is a sequence of values of the same data type. It is created using the function `c()` (short for *combine*):
 
 ```{r}
-numbers = c(1, 2, 67)
+numbers <- c(1, 2, 67)
+numbers
 ```
 
-The in-built R function `length()` is used to find the length of an atomic vector.
+The built-in R function `length()` gives the number of elements of an atomic vector:
 
 ```{r}
 length(numbers)
 ```
 
-### Slicing the atomic vector
+As we saw in earlier chapters, even a single value, such as `5`, is an atomic vector of length 1.
+
+### Mixing data types
+
+All the elements of an atomic vector must have the same data type. If values of different types are combined, R converts (*coerces*) them all to a single type, the most flexible one among them. The order is:
+
+logical → integer → double → character
+
+For example, combining a number and text gives a character vector, because any number can be written as text, but not all text can be written as a number:
+
+```{r}
+c(1, "apple", TRUE)
+```
+
+Combining logical values and numbers gives numbers, with `TRUE` as 1 and `FALSE` as 0:
+
+```{r}
+c(TRUE, FALSE, 5)
+```
+
+This conversion happens silently, so it can be surprising. For example, a single text value, such as `"N/A"`, in a column of numbers turns the whole column into text. Use `class()` to check the type of a vector when in doubt.
+
+### Slicing an atomic vector
 
 #### Slicing using indices
 
-An atomic vector can be sliced using the indices of the elements within  `[]` brackets.
+Elements of an atomic vector can be selected (*sliced*) using their indices (positions) within `[]` brackets. In R, the first element has index **1**.
 
 For example, consider the vector:
 
@@ -34,271 +58,383 @@ For example, consider the vector:
 vec <- 1:40
 ```
 
-Suppose, we wish to get the $3^{rd}$ element of the vector. We can get it using the index `3`:
+Suppose we wish to get the $3^{rd}$ element of the vector. We can get it using the index `3`:
 
 ```{r}
 vec[3]
 ```
 
-A sequence of consecutive elements can be sliced using the indices of the first element and the last element around the `:` operator. For example, let us slice elements from the $3^{rd}$ index to the $10^{th}$ element of the vector `vec`:
+A sequence of consecutive elements can be sliced using the `:` operator. For example, let us slice the elements from the $3^{rd}$ to the $10^{th}$ element of the vector `vec`:
 
 ```{r}
 vec[3:10]
 ```
 
-We can slice elements at different indices by putting the indices in an atomic vector within the `[]` brackets. Let us slice the $4^{th}$, $7^{th}$, and $18^{th}$ elements of the vector `vec`:
+Elements at different positions can be sliced by putting their indices in an atomic vector within the `[]` brackets. Let us slice the $4^{th}$, $7^{th}$, and $18^{th}$ elements of the vector `vec`:
 
 ```{r}
-vec[c(4,7,18)]
+vec[c(4, 7, 18)]
 ```
 
-We can slice consecutive elements, and non-consecutive elements simultaneously. Let us slice the elements from the $4^{th}$ index to the $9^{th}$ index and the $30^{th}$ and $36^{th}$ element.
+Consecutive and non-consecutive elements can be sliced at the same time. Let us slice the elements from the $4^{th}$ to the $9^{th}$, and the $30^{th}$ and $36^{th}$ elements:
 
 ```{r}
-vec[c(4:9,30,36)]
+vec[c(4:9, 30, 36)]
 ```
 
-#### Slicing using a logical atomic vector
-
-An atomic vector can be sliced using a logical atomic vector of the same length. The logical atomic vector will have `TRUE` values corresponding to the indices where the element is to be selected, and `FALSE` where the element is to be discarded. See the example below.
+An index beyond the end of the vector gives `NA`, instead of an error:
 
 ```{r}
-vec <- 1:5
-vec[c(TRUE, FALSE, FALSE, TRUE, FALSE)]
+vec[50]
 ```
 
-### Removing elements from atomic vector
+#### Removing elements using negative indices
 
-Elements can be removed from the vector using the negative sign within `[]` brackets.
-
-Remove the 2nd element from the vector:
+A negative index *removes* the element at that position. For example, remove the $2^{nd}$ element from the vector:
 
 ```{r}
 vec <- 1:5
 vec[-2]
 ```
 
-If multiple elements need to be removed, the indices of the elements to be removed can be given as an atomic vector.
+If multiple elements need to be removed, the indices of the elements to be removed can be given as a vector with a minus sign. Remove the elements from the $2^{nd}$ to the $6^{th}$, and the $10^{th}$ element, from the vector:
 
-Remove elements `2` to `6` and element 10 from the vector:
 ```{r}
 vec <- 1:20
 vec[-c(2:6, 10)]
 ```
 
-**Example:** USA’s GDP per capita from 1960 to 2021 is given by the vector `G` in the code chunk below. The values are arranged in ascending order of the year, i.e., the first value is for 1960, the second value is for 1961, and so on. Store the years in which the GDP per capita of the US increased by more than 10%, in a vector.
+Positive and negative indices cannot be mixed in the same slice:
 
 ```{r}
-G = c(3007, 3067, 3244, 3375,3574, 3828, 4146, 4336, 4696, 5032,5234,5609,6094,6726,7226,7801,8592,9453,10565,11674,12575,13976,14434,15544,17121,18237,19071,20039,21417,22857,23889,24342,25419,26387,27695,28691,29968,31459,32854,34515,36330,37134,37998,39490,41725,44123,46302,48050,48570,47195,48651,50066,51784,53291,55124,56763,57867,59915,62805,65095,63028,69288)
+#| error: true
+vec[c(1, -2)]
 ```
 
+#### Slicing using a logical vector
+
+An atomic vector can be sliced using a logical vector of the same length. The logical vector has `TRUE` at the positions of the elements to select, and `FALSE` at the positions of the elements to discard. See the example below.
+
 ```{r}
-years <- c()
-for (i in 1:(length(G) - 1)) {
-  diff = (G[i+1] - G[i]) / G[i]
-  if (diff > 0.1) years <- c(years, 1960 + i)
-}
-print(years)
+vec <- 1:5
+vec[c(TRUE, FALSE, FALSE, TRUE, FALSE)]
 ```
+
+Logical slicing is most useful together with comparisons, as shown in the section on [element-wise operations](#element-wise-operations-on-atomic-vectors) below.
+
+::: {.callout-note}
+## Comparison with Python
+
+Python's lists are indexed differently, which is a common source of mistakes when switching between the two languages:
+
+| | R | Python list |
+|---|---|---|
+| First element | `x[1]` | `x[0]` |
+| Elements 3 to 10 | `x[3:10]` (both ends included) | `x[2:10]` (the stop is not included) |
+| `x[-1]` | all elements *except* the first | the *last* element |
+| Index beyond the end | `NA` | `IndexError` |
+| Mixed data types | converted to a single type | kept as they are |
+| Select with a logical vector | `x[c(TRUE, FALSE, TRUE)]` | not possible with a plain list (possible with NumPy arrays and Pandas) |
+:::
 
 ### Element-wise operations on atomic vectors
 
-When we use arithmetic operators like `+`, `-`, `*`, etc., or comparison operators like `>`, `>=`, `==`, etc., between atomic vectors, then these operators are applied element-wise on the elements of the respective atomic vectors with the same index. Consider the examples below.
+When arithmetic operators, such as `+`, `-` and `*`, or comparison operators, such as `>`, `>=` and `==`, are used between atomic vectors, they are applied element-wise: to the elements at the same position in each vector. Consider the examples below.
 
 ```{r}
 vec1 <- 1:4
-vec2 <- 1:4
+vec2 <- c(10, 20, 30, 40)
 vec1 + vec2
 ```
 
 ```{r}
-vec1 > vec2
+vec1 * 2 > vec2 / 10
 ```
 
-It is highly recommended that these operators be applied on atomic vectors of the same length. Otherwise, the vector of the smaller length will broadcast (or repeat itself) to match the length of the larger vector. A warning will be returned if the length of the longer vector is not a multiple of the length of the shorter vector. Broadcasting may be difficult to interpret, especially when arithmetic operators are being applied on more than 2 atomic vectors of different lengths.
-
-If an operator is applied between an atomic vector and a scalar, then the operation is performed on each element of the atomic vector and the scalar. See the examples below.
+If an operator is used between a vector and a single value, the operation is performed between each element of the vector and that value:
 
 ```{r}
-vec1*4
+vec1 * 4
 ```
 
 ```{r}
 vec1 > 2
 ```
 
-Suppose, we wish to slice all elements from the object `vec` that are greater than 2. Here is one approach to do it. We will apply the `>` operator between `vec` and 2 to obtain a logical vector that is `TRUE` on indices where the condition is satisfied, and `FALSE` otherwise. We will then use this logical vector to slice `vec`. Below is the code.
+**Recycling:** If the two vectors have different lengths, R repeats (*recycles*) the shorter vector until it matches the length of the longer one. For example, below, `c(1, 2)` is recycled as `c(1, 2, 1, 2, 1, 2)`:
+
+```{r}
+1:6 + c(1, 2)
+```
+
+If the length of the longer vector is not a multiple of the length of the shorter one, R still recycles, but gives a warning:
+
+```{r}
+1:5 + c(1, 2)
+```
+
+Recycling is convenient for single values, as in `vec1 * 4`. Between longer vectors, it is easy to misread, so it is best to use vectors of the same length.
+
+**Selecting elements with a condition:** Suppose we wish to select all the elements of `vec1` that are greater than 2. A comparison gives a logical vector that is `TRUE` where the condition is satisfied, and `FALSE` otherwise. This logical vector can then be used to slice `vec1`:
 
 ```{r}
 vec1[vec1 > 2]
 ```
 
-Now, solve the previous **example** without using a `for` loop.
+This combination of a comparison and logical slicing is one of the most frequently used operations in data analysis, for example to select the rows of a dataset that meet a condition.
 
-
-### The `seq()` function
-
-The `seq()` function is used to generate an atomic vector consisting of a sequence of integers with a constant gap. For example, the code below generates a sequence of integers starting from 20 upto 60 with gaps of 5.
+**Example:** USA's GDP per capita from 1960 to 2021 is given by the vector `G` in the code chunk below. The values are arranged in ascending order of the year, i.e., the first value is for 1960, the second value is for 1961, and so on. Find the years in which the GDP per capita of the US increased by more than 10% compared to the previous year, and store them in a vector.
 
 ```{r}
-seq(20, 60, 5)
+G <- c(3007, 3067, 3244, 3375, 3574, 3828, 4146, 4336, 4696, 5032, 5234, 5609, 6094, 6726, 7226, 7801, 8592, 9453, 10565, 11674, 12575, 13976, 14434, 15544, 17121, 18237, 19071, 20039, 21417, 22857, 23889, 24342, 25419, 26387, 27695, 28691, 29968, 31459, 32854, 34515, 36330, 37134, 37998, 39490, 41725, 44123, 46302, 48050, 48570, 47195, 48651, 50066, 51784, 53291, 55124, 56763, 57867, 59915, 62805, 65095, 63028, 69288)
 ```
 
-### The `rep()` function
-
-The `rep()` function is used to repeat an object a fixed number of times.
+**Solution with a `for` loop:**
 
 ```{r}
-rep(4, 10)
+years <- c()
+for (i in seq_len(length(G) - 1)) {
+  growth <- (G[i + 1] - G[i]) / G[i]
+  if (growth > 0.1) years <- c(years, 1960 + i)
+}
+years
 ```
+
+**Solution without a loop:** `G[-1]` is the vector of GDP values from 1961 onward, and `G[-length(G)]` is the vector of values up to 2020. Dividing them element-wise gives the ratio of each year's GDP to the previous year's, for all years at once:
 
 ```{r}
-rep(c(2, 3), 10)
+growth <- G[-1] / G[-length(G)] - 1
+years <- 1961:2021
+years[growth > 0.1]
 ```
 
-### The `which()` function
+This is called *vectorized* code: a single operation on whole vectors replaces the loop. It is shorter, and for large vectors much faster, than a loop.
 
-The `which()` function is used to find the indices of `TRUE` elements in a logical  atomic vector. 
+### Useful functions for vectors
+
+#### `seq()` and `rep()`
+
+The `seq()` function generates a sequence of numbers with a constant gap. The gap can be set with `by`, or the number of values with `length.out`. The numbers don't need to be integers:
+
+```{r}
+seq(20, 60, by = 5)
+seq(0, 1, by = 0.25)
+seq(0, 1, length.out = 5)
+```
+
+The `rep()` function repeats values. The argument `times` repeats the whole vector, and `each` repeats each element:
+
+```{r}
+rep(4, times = 5)
+rep(c(2, 3), times = 3)
+rep(c(2, 3), each = 3)
+```
+
+#### `which()`, `which.max()` and `which.min()`
+
+The `which()` function gives the indices of the `TRUE` elements of a logical vector:
 
 ```{r}
 vec <- c(8, 3, 4, 7, 9, 7, 5)
+which(vec == 7)
 ```
 
-```{r}
-which(vec == 8)
-```
+In the above code, `vec == 7` creates a logical vector, and `which()` returns the positions of its `TRUE` elements.
 
-In the above code, a logical vector is being created with `vec == 8`, and the `which()` function is returning the indices of the `TRUE` elements.
-
-The index of the maximum and minimum values can be found using `which.max()` and `which.min()` respectively. In case of multple maximum or minimum elements, the smallest index is returned.
+The index of the maximum and minimum values can be found using `which.max()` and `which.min()` respectively. In case of multiple maximum or minimum elements, the smallest index is returned.
 
 ```{r}
 which.max(vec)
-```
-
-```{r}
 which.min(vec)
 ```
 
+#### Other useful functions
+
+| Function | What it does | Example | Result |
+|---|---|---|---|
+| `sum()`, `mean()`, `max()`, `min()` | summary of all the elements | `sum(c(8, 3, 4))` | `15` |
+| `sort()` | sorts the elements | `sort(c(8, 3, 4))` | `3 4 8` |
+| `order()` | the indices that would sort the vector | `order(c(8, 3, 4))` | `2 3 1` |
+| `rev()` | reverses the order | `rev(c(8, 3, 4))` | `4 3 8` |
+| `diff()` | differences between consecutive elements | `diff(c(8, 3, 4))` | `-5 1` |
+| `%in%` | which elements are in another vector | `c(8, 3, 4) %in% c(3, 9)` | `FALSE TRUE FALSE` |
+| `any()`, `all()` | whether any / all elements are `TRUE` | `any(c(8, 3, 4) > 7)` | `TRUE` |
+| `unique()` | the distinct values | `unique(c(3, 3, 4))` | `3 4` |
+
+For example, with `diff()`, the GDP growth in the example above can be computed as `diff(G) / G[-length(G)]`.
 
 ### Practice exercise 1
 
-Below is a vector consisting of responses to the question: “At what age do you think you will marry?” from students of the STAT303-1 Fall 2022 class.
+Below is a vector consisting of responses to the question: "At what age do you think you will marry?" from students of the STAT303-1 Fall 2022 class.
 
 ```{r}
 exp_marriage_age <- c('24','30','28','29','30','27','26','28','30+','26','28','30','30','30','probably never','30','25','25','30','28','30+ ','30','25','28','28','25','25','27','28','30','30','35','26','28','27','27','30','25','30','26','32','27','26','27','26','28','37','28','28','28','35','28','27','28','26','28','26','30','27','30','28','25','26','28','35','29','27','27','30','24','25','29','27','33','30','30','25','26','30','32','26','30','30','I wont','25','27','27','25','27','27','32','26','25','never','28','33','28','35','25','30','29','30','31','28','28','30','40','30','28','30','27','by 30','28','27','28','30-35','35','30','30','never','30','35','28','31','30','27','33','32','27','27','26','N/A','25','26','29','28','34','26','24','28','30','120','25','33','27','28','32','30','26','30','30','28','27','27','27','27','27','27','28','30','30','30','28','30','28','30','30','28','28','30','27','30','28','25','never','69','28','28','33','30','28','28','26','30','26','27','30','25','Never','27','27','25')
 ```
 
 #### Cleaning data
-Remove the elements that are not integers - such as ‘probably never’, ‘30+’, etc. Convert the reamining elements to integer. What is the length of the new vector?
+Remove the elements that are not integers, such as 'probably never', '30+', etc. Convert the remaining elements to integers. What is the length of the new vector?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+`as.integer()` converts the responses that are whole numbers, and gives `NA` for the others. `suppressWarnings()` hides the warning about the `NA`s, which we expect here. Then `!is.na()` selects the elements that were converted successfully:
 
 ```{r}
-new_vector <- as.integer(exp_marriage_age)
+new_vector <- suppressWarnings(as.integer(exp_marriage_age))
 numeric_values <- new_vector[!is.na(new_vector)]
 length(numeric_values)
 ```
-
+:::
 
 #### Capping unreasonably high values
 Cap the values greater than 80 to 80, in the clean vector obtained above. What is the mean age when people expect to marry in the new vector?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Logical slicing can also be used on the left of `<-`, to change only the selected elements:
 
 ```{r}
 numeric_values[numeric_values > 80] <- 80
 mean(numeric_values)
 ```
+:::
 
 #### People marrying at 30 or more
 Determine the percentage of people who expect to marry at an age of 30 or more.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The mean of a logical vector is the proportion of `TRUE` values, since `TRUE` counts as 1 and `FALSE` as 0. Multiplying by 100 gives a percentage:
+
 ```{r}
-sum(numeric_values >= 30) / length(numeric_values)
+mean(numeric_values >= 30) * 100
 ```
+:::
 
 ### The `sapply()` function
 
-The `sapply()` function is used to apply a function on all the elements of a list, atomic vector or matrix.
+Many R functions are vectorized, and work on whole vectors at once. When a function works on only one value at a time, the `sapply()` function can be used to apply it to each element of a vector (or list), and collect the results in a vector.
 
-For example, consider the vector below:
-
-```{r}
-vec <- 1:6
-vec
-```
-
-Suppose, we wish to square each element of the vector. We can use the `sapply()` function as below:
+For example, the function below uses `if`, so it only works on one number at a time:
 
 ```{r}
-sapply(vec, FUN = function(x) x**2)
+odd_or_even <- function(x) {
+  if (x %% 2 == 0) "even" else "odd"
+}
 ```
 
+`sapply()` applies it to each element of the vector `1:6`:
+
+```{r}
+sapply(1:6, odd_or_even)
+```
+
+A short function can also be written directly inside `sapply()`, as an anonymous function:
+
+```{r}
+sapply(1:6, function(x) if (x %% 2 == 0) "even" else "odd")
+```
+
+(For this particular task, the vectorized function `ifelse(1:6 %% 2 == 0, "even", "odd")` gives the same result without `sapply()`. Use a vectorized function when one exists.)
 
 ### Practice exercise 2
 
 Write a function that identifies if a word is a [palindrome](https://en.wikipedia.org/wiki/Palindrome) *(A palindrome is a word that reads the same both backwards and forwards, for example, peep, rotator, madam, etc.)*. Apply the function to the vector of words below to count the number of palindrome words.
 
 ```{r}
-words_vec <- c('fat', 'civic', 'radar', 'mountain', 'noon','papa')
+words_vec <- c('fat', 'civic', 'radar', 'mountain', 'noon', 'papa')
 ```
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The function compares the $i^{th}$ character from the start with the $i^{th}$ character from the end, for the first half of the word:
 
 ```{r}
 palindrome <- function(word) {
-  for (i in 1:as.integer(nchar(word)/2)) {
-    if (substr(word, i, i) != substr(word, nchar(word) - (i-1), nchar(word) - (i-1))) {
+  n <- nchar(word)
+  for (i in seq_len(n %/% 2)) {
+    if (substr(word, i, i) != substr(word, n - i + 1, n - i + 1)) {
       return(FALSE)
     }
   }
-  return(TRUE)
+  TRUE
 }
+sapply(words_vec, palindrome)
 sum(sapply(words_vec, palindrome))
 ```
 
+`sapply()` names each result with the corresponding word. Adding up the logical vector counts the `TRUE` values. `seq_len(n %/% 2)` is used instead of `1:(n %/% 2)`, which would give `1 0` for a one-letter word.
+
+A shorter solution, without a loop, splits the word into characters, reverses them with `rev()`, and joins them again with `paste()`:
+
+```{r}
+palindrome2 <- function(word) {
+  characters <- strsplit(word, "")[[1]]
+  paste(rev(characters), collapse = "") == word
+}
+sum(sapply(words_vec, palindrome2))
+```
+:::
 
 ## Matrix
 
-Matrices are two-dimensional arrays. The in-built function `matrix()` is used to define a matrix. An atomic vector can be organized as a matrix by specifying the number of rows and columns.
+A matrix is a two-dimensional arrangement of values, with rows and columns. As with atomic vectors, all the values must have the same data type. The built-in function `matrix()` organizes an atomic vector as a matrix, with a given number of rows and columns.
 
-For example, let us define a 2x3 matrix (2 rows and 3 columns) consisting of consecutive integers fro1 1 to 6.
+For example, let us define a 2x3 matrix (2 rows and 3 columns) consisting of the consecutive integers from 1 to 6:
 
 ```{r}
-mat <- matrix(1:6, 2, 3)
+mat <- matrix(1:6, nrow = 2, ncol = 3)
 mat
 ```
 
-Note that the integers fill up column-wise in the matrix. If we wish to fill-up the matrix by row, we can use the `byrow` argument.
+Note that the integers fill up the matrix column by column. To fill up the matrix row by row, use the `byrow` argument:
 
 ```{r}
-mat <- matrix(1:6, 2, 3, byrow = TRUE)
+mat <- matrix(1:6, nrow = 2, ncol = 3, byrow = TRUE)
 mat
 ```
 
-The functions `nrow()` and `ncol()` can be used to get the number of rows and columns of the matrix respectively.
+The functions `nrow()` and `ncol()` give the number of rows and columns of the matrix respectively, and `dim()` gives both:
 
 ```{r}
 nrow(mat)
+ncol(mat)
+dim(mat)
 ```
+
+Matrices can also be created by combining vectors as columns with `cbind()`, or as rows with `rbind()`:
 
 ```{r}
-ncol(mat)
+cbind(c(1, 2), c(3, 4), c(5, 6))
+rbind(c(1, 2, 3), c(4, 5, 6))
 ```
 
-Matrices can be sliced using the indices of row and column separated by a `,` in box brackets. Suppose we wish to get the element in the $2^{nd}$ row and $3^{rd}$ column of the matrix:
+### Slicing a matrix
+
+Matrices are sliced with two indices in square brackets, separated by a comma: first the row, then the column. Suppose we wish to get the element in the $2^{nd}$ row and $3^{rd}$ column of the matrix:
 
 ```{r}
 mat[2, 3]
 ```
 
-For selecting all rows or columns of a matrix, the index for the row/column can be left blank. Suppose we wish to get all the elements of the $1^{st}$ of the matrix:
+To select all the rows or all the columns, leave that index blank. For example, all the elements of the $1^{st}$ row of the matrix:
 
 ```{r}
 mat[1, ]
 ```
 
-Row and columns of the matrix can be sliced using the `:` operator. Suppose we want to select a sub-matrix that has elements in the first two rows and columns 2 and 3 of the matrix `mat`:
+Rows and columns can be sliced using the `:` operator, or a vector of indices. Suppose we want to select the sub-matrix with the first two rows, and columns 2 and 3, of the matrix `mat`:
 
 ```{r}
 mat[1:2, 2:3]
 ```
 
-Element-wise arithmetic operations can be performed between 2 matrices of the same shape.
+### Operations on matrices
+
+Element-wise arithmetic operations can be performed between two matrices of the same shape:
 
 ```{r}
 mat1 <- matrix(1:6, 2, 3)
@@ -307,185 +443,166 @@ mat1 + mat2
 ```
 
 ```{r}
-mat1 - mat2
+mat1 * mat2
 ```
 
-Suppose we need to sum up all the rows of the matrix. We can do it using a `for` loop as follows:
+Note that `*` multiplies the matrices element by element. Matrix multiplication, as in linear algebra, uses the operator `%*%`, and `t()` gives the transpose of a matrix:
 
 ```{r}
-row_sum <- c(0,0)
-for (i in 1:nrow(mat)) {
-  for (j in 1:ncol(mat)) {
-    row_sum[i] <- row_sum[i] + mat[i, j]
-  }
+t(mat1)
+mat1 %*% t(mat2)
+```
+
+Suppose we need the sum of each row of a matrix. We can compute it using a `for` loop:
+
+```{r}
+row_sum <- numeric(nrow(mat))     # a vector of zeros, one for each row
+for (i in seq_len(nrow(mat))) {
+  row_sum[i] <- sum(mat[i, ])
 }
 row_sum
 ```
 
-Observe that in the above `for` loop, elements of each row are added one at a time. We can add all the elements of a row simultaneously using the `sum()` function. This will reduce a `for` loop from the above code:
+R also has built-in vectorized functions for this: `rowSums()` and `colSums()` give the sums of the rows and columns, and `rowMeans()` and `colMeans()` their means:
 
 ```{r}
-row_sum <- c(0,0)
-for (i in 1:nrow(mat)){
-  row_sum[i] <- sum(mat[i,])
-}
-row_sum
+rowSums(mat)
+colMeans(mat)
 ```
-
-In the above code, we sum up all the elements of the row simultaneously. However, we still need to sum up the elements of each row one at a time.
 
 ### The `apply()` function
 
-The `apply()` function can be used to apply a function on each row or column of a matrix. Thus, this function helps avoid the user to write a `for()` loop in R to iterate over all the rows and columns of the matrix. Note that each row / column of a matrix is an atomic vector. Thus, vectorized computations can be performed within the function, resulting in efficient computations.
+For computations on rows or columns that don't have a built-in function, the `apply()` function applies a function to each row or column of a matrix. Its second argument is `1` to apply the function to each row, and `2` for each column. Each row or column is passed to the function as an atomic vector.
 
-Note that the apply functions use a `for()` loop under-the-hood, and thus the function will be applied sequentially on each row / column of the matrix. However, as the implementation of the `for()` loop is in C, it is likely to be faster than a `for()` loop in R.
-
-Let us use the `apply()` function to sum up all the rows of the matrix `mat`.
+Let us use the `apply()` function to sum up the rows of the matrix `mat`:
 
 ```{r}
 apply(mat, 1, sum)
 ```
 
-Let us compare the time taken to sum up rows of a matrix using a `for` loop with the time taken using the `apply()` function. 
+and to find the maximum of each column:
 
 ```{r}
-options(digits.secs = 6)
-start.time <- Sys.time()
-row_sum<-c(0, 0)
-for (i in 1:nrow(mat)){
-  row_sum[i] <- sum(mat[i,])
-}
-row_sum
-end.time <- Sys.time()
-time.taken <- end.time - start.time
-time.taken
+apply(mat, 2, max)
 ```
 
+The main advantage of `apply()` is that it makes code shorter and clearer than a loop. However, `apply()` is not necessarily faster than a loop: it runs an R loop internally. A truly vectorized function, such as `rowSums()`, is much faster. Let us compare the three approaches on a large matrix, with 10,000 rows and 100 columns. (The exact times depend on the computer.)
 
 ```{r}
-start.time <- Sys.time()
-apply(mat, 1, sum)
-end.time <- Sys.time()
-time.taken <- end.time - start.time
-time.taken
+set.seed(1)
+big_mat <- matrix(runif(1e6), nrow = 10000, ncol = 100)
+
+# for loop
+system.time({
+  row_sum <- numeric(nrow(big_mat))
+  for (i in seq_len(nrow(big_mat))) {
+    row_sum[i] <- sum(big_mat[i, ])
+  }
+})
+
+# apply()
+system.time(apply(big_mat, 1, sum))
+
+# rowSums()
+system.time(rowSums(big_mat))
 ```
 
-Observe that the `apply()` function takes much lesser time to sum up all the rows of the matrix as compared to the `for` loop.
+The `for` loop and `apply()` take similar times, while `rowSums()` is much faster. In general: use a vectorized function when one exists, and `apply()` when it doesn't.
 
-Recall the earlier example where we computed year's in which the increase in GDP per capita was more than 10%. Let us use matrices to solve the problem. We'll also compare the time it takes using a matrix with the time it takes using `for` loops.
+**Example:** Find the maximum GDP per capita of the US in each of the 5 year periods from 1961-1965 to 2016-2020.
 
-```{r}
-start.time <- Sys.time()
-
-#Let the first column of the matrix be the GDP of all the years except 1960, and the second column be the GDP of all the years except 2021.
-GDP_mat <- matrix(c(G[-1], G[-length(G)]), length(G) - 1, 2)
-
-#The percent increase in GDP can be computed by performing computations using the 2 columns of the matrix
-inc <- (GDP_mat[,1] - GDP_mat[,2]) / GDP_mat[,2]
-years <- 1961:2021
-years <- years[inc > 0.1]
-years
-end.time <- Sys.time()
-time.taken <- end.time - start.time
-time.taken
-```
-
-Without matrices, the time taken to perform the same computation is  measured with the code below.
+The 60 values from 1961 to 2020 can be arranged in a matrix with 12 rows, one for each 5 year period, and 5 columns. `G[-c(1, length(G))]` removes the values for 1960 and 2021:
 
 ```{r}
-start.time <- Sys.time()
-years <- c()
-for (i in 1:(length(G) - 1)) {
-  diff = (G[i+1] - G[i]) / G[i]
-  if (diff > 0.1) years <- c(years, 1960 + i)
-}
-print(years)
-#print(proc.time()[3]-start_time)
-end.time <- Sys.time()
-time.taken <- end.time - start.time
-time.taken
-```
-
-Observe that matrices reduce the execution time of the code as computations are performed simultaneously, in contrast to a `for` loop where computations are performed one at a time.
-
-Sometimes, the computations on rows / columns of a matrix are not straighforward and we may need to use the `apply()` function to apply a function on each row / column of a matrix.
-
-**Example:** Find the maximum GDP per capita of the US in each of the 5 year periods starting from 1961-1965, and upto 2015-2020.
-
-```{r}
-GDP_5year <- matrix(G[-c(1, length(G))], 12, 5, byrow = TRUE)
+GDP_5year <- matrix(G[-c(1, length(G))], nrow = 12, ncol = 5, byrow = TRUE)
+period_start <- seq(1961, 2016, by = 5)
 GDP_max_5year <- apply(GDP_5year, 1, max)
+GDP_max_5year
 ```
 
-In the above code, we applied the in-built function `max` on all the rows. Sometimes, an in-built function may not be available for the computations to be performed. In such as case, we can write our own user-defined function within the `apply()` function. See the example below.
+In the above code, we applied the built-in function `max` to all the rows. When a built-in function is not available for the computation, we can write our own function within the `apply()` function.
 
-**Example:** Find the range (max-min) of GDP per capita of the US in each of the 5 year periods starting from 1961-1965, and upto 2015-2020.
+**Example:** Find the range (max-min) of GDP per capita of the US in each of the 5 year periods from 1961-1965 to 2016-2020.
 
 ```{r}
-GDP_5year <- matrix(G[-c(1, length(G))], 12, 5, byrow = TRUE)
 GDP_range_5year <- apply(GDP_5year, 1, function(x) max(x) - min(x))
 GDP_range_5year
 ```
 
-In the code above we applied a user-defined function on each row of the matrix. However, if the function has multiple lines, it may be inconvenient to write the function within the `apply()` function. In that case, we can define the function outside the `apply()` function.
+If the function has multiple lines, it is more convenient to define it outside the `apply()` function.
 
-**Example:** Find the five year periods  starting from 1961-1965, and upto 2016-2020, during which the GDP per capita decreased as compared to the previous year.
-
+**Example:** Find the five year periods, from 1961-1965 to 2016-2020, in which the GDP per capita decreased in some year compared to the previous year.
 
 ```{r}
-GDP_inc <- function (GDP_5yr) {
-  dec <- 0
+GDP_decreased <- function(GDP_5yr) {
+  decreased <- FALSE
   for (i in 1:4) {
-    if(GDP_5yr[i+1] < GDP_5yr[i]) dec <- 1
+    if (GDP_5yr[i + 1] < GDP_5yr[i]) decreased <- TRUE
   }
-  return(dec)
+  decreased
 }
 
-GDP_5year_mat <- matrix(G[-c(1,length(G))], 12, 5, byrow = TRUE)
-years_inc_dec <- apply(GDP_5year_mat, 1, GDP_inc)
-five_year_periods <- seq(1960, 2015, 5)
-print("Five year periods in which the GDP per capita decreased are those starting from the years:")
-print(five_year_periods[years_inc_dec == 1] + 1)
+periods_with_decrease <- apply(GDP_5year, 1, GDP_decreased)
+period_start[periods_with_decrease]
 ```
 
-The 5 year periods during which the GDP per capita decreased as compared to the previous year are 2006-2010, and 2016-2020.
+The 5 year periods in which the GDP per capita decreased are 2006-2010 and 2016-2020. The function can also be written without a loop, with `diff()` and `any()`: `function(x) any(diff(x) < 0)`.
+
+(Note that this method only compares years within the same 5 year period, so it would miss a decrease from the last year of one period to the first year of the next. A decrease anywhere can be found with `which(diff(G) < 0)`.)
 
 ### Practice exercise 3
 
-Find the 5 year period in which the difference of the maximum GDP per capita and the minimum GDP per capita as a percentage of the minimum GDP per capita was the highest.
+Find the 5 year period in which the difference of the maximum GDP per capita and the minimum GDP per capita, as a percentage of the minimum GDP per capita, was the highest.
 
-**Solution:**
-
-```{r}
-five_year_periods[which.max(apply(GDP_5year_mat, 1, function(x) (max(x) - min(x)) / min(x)))] + 1
-```
+::: {.callout-tip collapse="true"}
+## Solution
 
 ```{r}
-print("During 1976-1980 the difference of the maximum GDP per capita and the minimum GDP per capita as a percentage of the minimum GDP per capita was the highest.")
+range_pct <- apply(GDP_5year, 1, function(x) (max(x) - min(x)) / min(x) * 100)
+best_start <- period_start[which.max(range_pct)]
+paste0("The period is ", best_start, "-", best_start + 4,
+       ", with a range of ", round(max(range_pct), 1), "% of the minimum")
 ```
+:::
+
+::: {.callout-note}
+## Comparison with Python
+
+Plain Python has no matrix type. A matrix can be stored as a list of lists, such as `[[1, 2, 3], [4, 5, 6]]`, but arithmetic and slicing by rows and columns need loops. In data science, matrices are handled with 2-dimensional NumPy arrays, which you'll use in STAT303:
+
+| | R | Python (NumPy) |
+|---|---|---|
+| Create | `matrix(1:6, 2, 3, byrow = TRUE)` | `np.arange(1, 7).reshape(2, 3)` |
+| Element in row 2, column 3 | `mat[2, 3]` | `mat[1, 2]` |
+| First row | `mat[1, ]` | `mat[0, :]` |
+| Element-wise product | `mat1 * mat2` | `mat1 * mat2` |
+| Matrix product | `mat1 %*% mat2` | `mat1 @ mat2` |
+| Row sums | `rowSums(mat)` | `mat.sum(axis=1)` |
+| Apply a function to rows | `apply(mat, 1, f)` | `np.apply_along_axis(f, 1, mat)` |
+:::
 
 ### Practice exercise 4
 
 The object `country_names` is an atomic vector consisting of country names. The object `coordinates_capital_cities` is a matrix consisting of the latitude-longitude pair of the capital city of the respective country. The order of countries in `country_names` is the same as the order in which their capital city coordinates (latitude-longitude) appear in the matrix `coordinates_capital_cities`.
 
+<!-- TODO: link to the file's location in the book's repository instead of SharePoint -->
+Download the file *capital_cities.csv* from [here](https://nuwildcat-my.sharepoint.com/:f:/g/personal/akl0407_ads_northwestern_edu/EkQnSWXXMm5Ak8qCCWx2fVgBz3s-ksJ7xNgbzn-mmf0IFw?e=pebtNE), and save it in a folder called `Datasets` in your working directory. Execute the following code to obtain the objects `coordinates_capital_cities` and `country_names`.
+
 ```{r}
 #| echo: false
-#| eval: false
-setwd("C:\\Users\\akl0407\\Desktop\\STAT303-1\\Quarto Book\\Intro_to_programming_for_data_sci\\Datasets")
+# The solutions below run only if the data file is available
+has_capitals <- file.exists("Datasets/capital_cities.csv")
 ```
 
-Download the file *capital_cities.csv* from [here](https://nuwildcat-my.sharepoint.com/:f:/g/personal/akl0407_ads_northwestern_edu/EkQnSWXXMm5Ak8qCCWx2fVgBz3s-ksJ7xNgbzn-mmf0IFw?e=pebtNE
-). Make sure the file is in your current working directory. Execute the following code to obtain the objects `coordinates_capital_cities` and `country_names`. 
-
 ```{r}
-#| eval: false
-capital_cities <- read.csv('capital_cities.csv')
-coordinates_capital_cities <- as.matrix(capital_cities[,c(3, 4)])
-country_names <- capital_cities[,1]
+#| eval: !expr has_capitals
+capital_cities <- read.csv("Datasets/capital_cities.csv")
+coordinates_capital_cities <- as.matrix(capital_cities[, c(3, 4)])
+country_names <- capital_cities[, 1]
 ```
 
 #### Country with capital closest to DC
-Print the name and coordinates of the country with the capital city closest to the US capital - Washington DC. 
+Print the name and coordinates of the country with the capital city closest to the US capital - Washington DC.
 
 Note that:
 
@@ -494,78 +611,69 @@ Note that:
 
 **Hint:**
 
-1. Get the coordinates of Washington DC from `coordinates_capital_cities`. The row that contains the coordinates of DC will have the same index as `United States` has in the vector `country_names`
+1. Get the coordinates of Washington DC from `coordinates_capital_cities`. The row that contains the coordinates of DC will have the same index as `United States` has in the vector `country_names`.
 
-2. Create a matrix that has coordinates of Washington DC in each row, and has the same number of rows as the matrix `coordinates_capital_cities`.
+2. Create a matrix that has the coordinates of Washington DC in each row, and has the same number of rows as the matrix `coordinates_capital_cities`.
 
-3. Subtract `coordinates_capital_cities` from the matrix created in (2). Element-wise subtraction will occur between the matrices.
+3. Subtract the matrix created in (2) from `coordinates_capital_cities`. Element-wise subtraction will occur between the matrices.
 
-4. Use the `apply()` function on the matrix obtained above to find the Euclidean distance of Washington DC from the rest of the capital cities. 
+4. Use the `apply()` function on the matrix obtained above to find the Euclidean distance of Washington DC from the rest of the capital cities.
 
 5. Using the distances obtained above, find the country that has the closest capital to DC.
 
+::: {.callout-tip collapse="true"}
+## Solution
 
 ```{r}
-#| eval: false
-#| echo: false
-US_index <- which(country_names == 'United States')
-DC_coord <- coordinates_capital_cities[US_index,]
-DC_coord_matrix <- matrix(rep(DC_coord, 245), 245, 2, byrow = TRUE)
-DC_minus_capital_cities <- DC_coord_matrix - coordinates_capital_cities
-distance_of_DC_from_other_cities <- apply(DC_minus_capital_cities**2, 1, sum)
-distance_of_DC_from_other_cities[distance_of_DC_from_other_cities == 0] <- 999999
-country_names[which.min(distance_of_DC_from_other_cities)]
-coordinates_capital_cities[which.min(distance_of_DC_from_other_cities),]
-top_10_coords <- coordinates_capital_cities[which.min(distance_of_DC_from_other_cities),]
+#| eval: !expr has_capitals
+# 1. Coordinates of Washington DC
+US_index <- which(country_names == "United States")
+dc_coord <- coordinates_capital_cities[US_index, ]
+
+# 2. A matrix with the coordinates of DC in every row
+n_cities <- nrow(coordinates_capital_cities)
+DC_matrix <- matrix(dc_coord, nrow = n_cities, ncol = 2, byrow = TRUE)
+
+# 3. Differences in latitude and longitude from DC, for every capital
+differences <- coordinates_capital_cities - DC_matrix
+
+# 4. Euclidean distance: the square root of the sum of squared differences in each row
+distances_to_DC <- apply(differences, 1, function(d) sqrt(sum(d^2)))
+
+# 5. Excluding DC itself, which has distance 0, by setting its distance to NA
+distances_to_DC[US_index] <- NA
+closest <- which.min(distances_to_DC)
+country_names[closest]
+coordinates_capital_cities[closest, ]
 ```
+
+In step 2, the vector `dc_coord` has 2 values, and is recycled to fill every row of the matrix. Step 4 can also be done without `apply()`, as `sqrt(rowSums(differences^2))`.
+
+Note that the Euclidean distance between latitude-longitude coordinates only roughly reflects real distances, since the Earth is a sphere, and a degree of longitude is shorter away from the equator. For accurate distances, a formula for distances on a sphere, such as the *haversine formula*, is used.
+:::
 
 #### Top 10 countries closest to DC
 
-1. Print the names of the countries of the top 10 capital cities closest to the US capital - Washington DC. 
+1. Print the names of the countries of the top 10 capital cities closest to the US capital - Washington DC.
 
 2. Create and print a matrix containing the coordinates of the top 10 capital cities closest to Washington DC.
 
+::: {.callout-tip collapse="true"}
+## Solution
+
+`order()` gives the indices that sort the distances from smallest to largest. `NA` values, such as the distance of DC itself, are placed last. The first 10 indices are the 10 closest capitals:
 
 ```{r}
-#| eval: false
-US_index = which(country_names == 'United States')
-dc_coord <- coordinates_capital_cities[US_index,]
-distances_to_DC <- apply(coordinates_capital_cities, 1, 
-                  function(city_coord) sqrt(sum((city_coord - dc_coord)**2)))
-num_of_countries <- length(country_names)
-distances_to_DC_matrix <- cbind(1:num_of_countries, distances_to_DC)
-sorted <- distances_to_DC_matrix[order(distances_to_DC_matrix[,2]),]
+#| eval: !expr has_capitals
+top_10 <- order(distances_to_DC)[1:10]
+country_names[top_10]
+coordinates_capital_cities[top_10, ]
 ```
-
-Top 10 countries with capitals closest to Washington DC are the following:
-
-```{r}
-#| eval: false
-country_names[sorted[3:12, 1]]
-```
-
-The coordinates of the top 10 capital cities closest to Washington DC are:
-
-```{r}
-#| eval: false
-coordinates_capital_cities[sorted[3:12, 1],]
-```
-
-
-```{r}
-#| eval: false
-#| echo: false
-for (i in 1:9) {
-  distance_of_DC_from_other_cities[which.min(distance_of_DC_from_other_cities)] <- 999999
-  print(country_names[which.min(distance_of_DC_from_other_cities)])
-  coord_closest_to_DC <- coordinates_capital_cities[which.min(distance_of_DC_from_other_cities),]
-  top_10_coords <- rbind(top_10_coords,coord_closest_to_DC)
-}
-```
+:::
 
 ## Lists
 
-Atomic vectors and matrices are quite useful in R. However, a constraint with them is that they can only contain objects of the same datatype. For example, an atomic vector can contain all numeric objects, all character objects, or all logical objects, but not a mixture of multiple types of objects. Thus, there arises a need for a `list` data structure that can store objects of multiple datatypes.
+Atomic vectors and matrices are very useful in R. However, a constraint with them is that all their values must have the same data type. For example, an atomic vector can contain all numbers, all text, or all logical values, but not a mixture of them. A **list** can store objects of different data types, including vectors and other lists.
 
 A list can be defined using the `list()` function. For example, consider the list below:
 
@@ -573,25 +681,45 @@ A list can be defined using the `list()` function. For example, consider the lis
 list_ex <- list(1, "apple", TRUE, list("another list", TRUE))
 ```
 
-The list `list_ex` consists of objects of mutiple datatypes. The length of the list can be obtained using the `length()`function:
+The list `list_ex` consists of objects of multiple data types. The length of the list can be obtained using the `length()` function:
 
 ```{r}
 length(list_ex)
 ```
 
-A list is an ordered collection of objects. Each object of the list is associated with an index that corresponds to its order of occurrence in the list. 
+The function `str()` (short for *structure*) shows the contents of a list, including any nested lists, in a compact way:
 
-A single element can be sliced from the list by specifying its index within the `[[]]` operator. Let us slice the $2^{nd}$ element of the list `list_ex`:
+```{r}
+str(list_ex)
+```
+
+### `[[ ]]` vs `[ ]`
+
+A list is an ordered collection of objects. Each object of the list is associated with an index that corresponds to its position in the list. There are two ways to slice a list, which give different kinds of results:
+
+- **`[[ ]]` returns a single element itself.** For example, the $2^{nd}$ element of `list_ex` is the text `"apple"`:
 
 ```{r}
 list_ex[[2]]
+class(list_ex[[2]])
 ```
 
-Multiple elements can be sliced from the list by specifying the indices as an atomic vector within the `[]` operator. Let us slice the $1^{st}$ and $3^{rd}$ elements from the list `list_ex`:
+- **`[ ]` returns a smaller list**, containing the selected elements. This is true even when only one element is selected:
 
 ```{r}
-list_ex[c(1,3)]
+list_ex[2]
+class(list_ex[2])
 ```
+
+So `[ ]` is used to select several elements, such as the $1^{st}$ and $3^{rd}$:
+
+```{r}
+list_ex[c(1, 3)]
+```
+
+A helpful way to remember the difference: if a list is a train, `[ ]` gives you a shorter train with some of the carriages, while `[[ ]]` gives you what's inside one carriage. Mixing them up is a common cause of errors. For example, `list_ex[1] + 1` is an error, because `list_ex[1]` is a list, while `list_ex[[1]] + 1` gives 2.
+
+### Named lists
 
 Elements of a list can be named using the `names()` function. Let us name the elements of `list_ex`:
 
@@ -599,13 +727,13 @@ Elements of a list can be named using the `names()` function. Let us name the el
 names(list_ex) <- c("Name1", "second_name", "3rd_element", "Number 4")
 ```
 
-A single element can be sliced from the list using the name of the element with the `$` operator. Let us slice the element named as `second_name` from the list `list_ex`:
+A single element can be sliced from the list using its name with the `$` operator. Let us slice the element named `second_name` from the list `list_ex`:
 
 ```{r}
 list_ex$second_name
 ```
 
-Note that if the name of the element does not begin with a letter or has special characters such as a space, then it should be specified within single quotes after the `$` operator. For example, let us slice the element named as `3rd_element` from the list `list_ex`:
+If the name of the element does not begin with a letter, or contains special characters such as a space, it must be surrounded by backticks after the `$` operator. For example, let us slice the element named `3rd_element` from the list `list_ex`:
 
 ```{r}
 list_ex$`3rd_element`
@@ -614,8 +742,22 @@ list_ex$`3rd_element`
 Names of elements of a list can also be specified while defining the list, as in the example below:
 
 ```{r}
-list_ex_with_names <- list(movie = 'The Dark Knight', IMDB_rating = 9)
+movie <- list(title = "The Dark Knight", IMDB_rating = 9, genres = c("Action", "Crime"))
+movie$genres
 ```
+
+### Changing a list
+
+Elements can be changed, or added, by assigning a value to them. Assigning `NULL` to an element removes it:
+
+```{r}
+movie$IMDB_rating <- 9.1        # changing an element
+movie$year <- 2008              # adding a new element
+movie$genres <- NULL            # removing an element
+str(movie)
+```
+
+### Converting a list to a vector
 
 A list can be converted to an atomic vector using the `unlist()` function. For example, let us convert the list `list_ex` to a vector:
 
@@ -623,46 +765,94 @@ A list can be converted to an atomic vector using the `unlist()` function. For e
 unlist(list_ex)
 ```
 
-Since a vector can contain objects of a single datatype, note that all objects have been converted to the `character` datatype in the vector above.
+Since a vector can contain values of a single data type, all the values have been converted to text in the vector above. The elements of the nested list have also been taken out, and given names based on the name of the nested list.
+
+::: {.callout-note}
+## Comparison with Python
+
+| | R | Python |
+|---|---|---|
+| Collection of values of different types | `list(1, "apple", TRUE)` | `[1, "apple", True]` |
+| One element | `l[[2]]` | `l[1]` |
+| A sub-list | `l[c(1, 3)]` | `[l[0], l[2]]` (no direct equivalent) |
+| Named elements | named list: `list(title = "...", year = 2008)` | dictionary: `{"title": "...", "year": 2008}` |
+| Access by name | `movie$title` or `movie[["title"]]` | `movie["title"]` |
+| Remove an element | `movie$genres <- NULL` | `del movie["genres"]` |
+:::
+
+### The `lapply()` and `sapply()` functions
+
+The `lapply()` function applies a function to each element of a list, and returns a list of the same length. For example, let us find the class of each element of the list `list_ex`:
+
+```{r}
+lapply(list_ex, class)
+```
+
+`sapply()` does the same, but *simplifies* the result to a vector when possible:
+
+```{r}
+sapply(list_ex, class)
+```
+
+Use `sapply()` when each result is a single value, and you want a vector. Use `lapply()` when you need the results as a list, for example when each result is itself a vector of a different length.
 
 ### Practice exercise 5
 
-Download the dataset *movies.json*. Execute the following code to read the data into the object `movies`:
+Download the dataset *movies.json*, and save it in the `Datasets` folder. Execute the following code to read the data into the object `movies`. (The `rjson` package needs to be installed once with `install.packages("rjson")`.)
 
 ```{r}
-#| eval: false
+#| echo: false
+# The solutions below run only if the data file and the package are available
+has_movies <- file.exists("Datasets/movies.json") &&
+  requireNamespace("rjson", quietly = TRUE)
+```
+
+```{r}
+#| eval: !expr has_movies
 library(rjson)
-movies<-fromJSON(file = 'movies.json')
+movies <- fromJSON(file = "Datasets/movies.json")
 ```
 
-#### 
-What is the datatype of the object `movies`?
+#### Data type of `movies`
+What is the data type of the object `movies`?
+
+::: {.callout-tip collapse="true"}
+## Solution
 
 ```{r}
-#| eval: false
+#| eval: !expr has_movies
 class(movies)
+length(movies)
 ```
 
-The datatype of the object `movies` is list.
+The object `movies` is a list, with one element for each movie. Each element is itself a named list, with information about one movie. For example, the first movie:
 
-#### 
-Count the number movies having a negative profit, i.e., their production budget is higher than their worldwide gross. 
+```{r}
+#| eval: !expr has_movies
+str(movies[[1]])
+```
+:::
+
+#### Movies with a negative profit
+Count the number of movies having a negative profit, i.e., their production budget is higher than their worldwide gross.
 
 Ignore the movies that:
 
 1. Have missing values of production budget or worldwide gross. Use the `is.null()` function to identify missing or NULL values.
 
-2. Have a zero worldwide gross *(A zero worldwide gross is probably an incorrect value)*. 
- 
+2. Have a zero worldwide gross *(A zero worldwide gross is probably an incorrect value)*.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
 ```{r}
-#| eval: false
-negative_profit <- c()
+#| eval: !expr has_movies
 count <- 0
-for (i in 1:length(movies)) {
+for (i in seq_along(movies)) {
   pb <- movies[[i]]$`Production Budget`
   wg <- movies[[i]]$`Worldwide Gross`
-  if (!(is.null(pb) | is.null(wg))) {
-    if (pb > wg & wg > 0) {
+  if (!is.null(pb) && !is.null(wg)) {
+    if (pb > wg && wg > 0) {
       count <- count + 1
     }
   }
@@ -670,29 +860,53 @@ for (i in 1:length(movies)) {
 print(paste("Number of movies with negative profit =", count))
 ```
 
-### The `lapply()` function
-
-The `lapply()` function is used to apply a function on each element of a list, and returns a list of the same length.
-
-For example, consider the list below:
-
-```{r}
-list_ex <- list(1, "apple", TRUE, list("another list", TRUE))
-```
-
-Let us use the `lapply()` function to find the class of each element of the list `list_ex`:
-
-```{r}
-lapply(list_ex, function(x) class(x))
-```
+The names `Production Budget` and `Worldwide Gross` contain spaces, so they are surrounded by backticks. A missing value in the JSON file becomes `NULL` in R, which is why `is.null()` is used. `&&` is used in the `if` conditions, so that `pb > wg` is not checked when a value is missing.
+:::
 
 ### Practice exercise 6
 
-Solve [practice exercise 5](https://nustat.github.io/Intro_to_programming_for_data_sci/robjects.html#practice-exercise-5) without using a `for` loop. Use the `lapply()` function.
+Solve [practice exercise 5](#movies-with-a-negative-profit) without using a `for` loop. Use the `sapply()` function.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The function below returns the profit of a movie, or `NA` if the movie should be ignored. `sapply()` applies it to every movie, and returns a numeric vector:
 
 ```{r}
-#| eval: false
-profit <- lapply(movies, function(x) x$`Worldwide Gross`-x$`Production Budget`)
-positive_wg <- lapply(movies, function(x) x$`Worldwide Gross` > 0)
-sum(profit < 0 & positive_wg > 0, na.rm = TRUE)
+#| eval: !expr has_movies
+profit <- sapply(movies, function(movie) {
+  pb <- movie$`Production Budget`
+  wg <- movie$`Worldwide Gross`
+  if (is.null(pb) || is.null(wg) || wg == 0) return(NA)
+  wg - pb
+})
+sum(profit < 0, na.rm = TRUE)
 ```
+
+Returning `NA` for the ignored movies makes sure that every movie gives exactly one value, so `sapply()` can simplify the results to a vector. `na.rm = TRUE` then leaves out the `NA`s when counting. With `lapply()` instead, the result would be a list, and the comparison `profit < 0` would not work reliably.
+:::
+
+## Preview: data frames
+
+A **data frame** is R's object for a table of data, like a spreadsheet: each column is a variable, and each row is an observation. A data frame is a list of atomic vectors of the same length, one for each column. So everything in this chapter applies to data frames. R has several built-in data frames, such as `mtcars`, with data on 32 car models:
+
+```{r}
+class(mtcars)
+dim(mtcars)
+head(mtcars, 3)
+```
+
+Since a data frame is a list of columns, a column can be selected with `$`, as with a named list, and the result is an atomic vector:
+
+```{r}
+mpg <- mtcars$mpg
+mean(mpg)
+```
+
+And since a data frame has rows and columns, it can also be sliced like a matrix. For example, the cars with a fuel efficiency above 30 miles per gallon, and three of their columns:
+
+```{r}
+mtcars[mtcars$mpg > 30, c("mpg", "cyl", "hp")]
+```
+
+This uses the logical slicing from the section on atomic vectors, applied to the rows. Data frames are the main object of data analysis in R, and are covered in detail in STAT301.
