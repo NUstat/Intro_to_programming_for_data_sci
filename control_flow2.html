@@ -4330,11 +4330,45 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#defining-a-function" id="toc-defining-a-function" class="nav-link active" data-scroll-target="#defining-a-function"><span class="header-section-number">9.1</span> Defining a function</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">9.1</span> Introduction</a></li>
+  <li><a href="#defining-a-function" id="toc-defining-a-function" class="nav-link" data-scroll-target="#defining-a-function"><span class="header-section-number">9.2</span> Defining a function</a></li>
+  <li><a href="#parameters-and-arguments-of-a-function" id="toc-parameters-and-arguments-of-a-function" class="nav-link" data-scroll-target="#parameters-and-arguments-of-a-function"><span class="header-section-number">9.3</span> Parameters and arguments of a function</a>
   <ul class="collapse">
-  <li><a href="#practice-exercise" id="toc-practice-exercise" class="nav-link" data-scroll-target="#practice-exercise"><span class="header-section-number">9.1.1</span> Practice exercise</a></li>
+  <li><a href="#calling-a-function-without-a-required-argument" id="toc-calling-a-function-without-a-required-argument" class="nav-link" data-scroll-target="#calling-a-function-without-a-required-argument"><span class="header-section-number">9.3.1</span> Calling a function without a required argument</a></li>
+  <li><a href="#function-with-a-parameter-having-a-default-value" id="toc-function-with-a-parameter-having-a-default-value" class="nav-link" data-scroll-target="#function-with-a-parameter-having-a-default-value"><span class="header-section-number">9.3.2</span> Function with a parameter having a default value</a></li>
+  <li><a href="#function-with-multiple-parameters" id="toc-function-with-multiple-parameters" class="nav-link" data-scroll-target="#function-with-multiple-parameters"><span class="header-section-number">9.3.3</span> Function with multiple parameters</a></li>
+  <li><a href="#calling-a-function-with-named-arguments" id="toc-calling-a-function-with-named-arguments" class="nav-link" data-scroll-target="#calling-a-function-with-named-arguments"><span class="header-section-number">9.3.4</span> Calling a function with named arguments</a></li>
+  <li><a href="#practice-exercise-1" id="toc-practice-exercise-1" class="nav-link" data-scroll-target="#practice-exercise-1"><span class="header-section-number">9.3.5</span> Practice exercise 1</a></li>
   </ul></li>
-  <li><a href="#summary-r-vs.-python-function-syntax" id="toc-summary-r-vs.-python-function-syntax" class="nav-link" data-scroll-target="#summary-r-vs.-python-function-syntax"><span class="header-section-number">9.2</span> Summary: R vs.&nbsp;Python function syntax</a></li>
+  <li><a href="#functions-that-return-objects" id="toc-functions-that-return-objects" class="nav-link" data-scroll-target="#functions-that-return-objects"><span class="header-section-number">9.4</span> Functions that return objects</a>
+  <ul class="collapse">
+  <li><a href="#implicit-return" id="toc-implicit-return" class="nav-link" data-scroll-target="#implicit-return"><span class="header-section-number">9.4.1</span> Implicit return</a></li>
+  <li><a href="#printing-is-not-returning-but-in-r-it-comes-close" id="toc-printing-is-not-returning-but-in-r-it-comes-close" class="nav-link" data-scroll-target="#printing-is-not-returning-but-in-r-it-comes-close"><span class="header-section-number">9.4.2</span> Printing is not returning, but in R it comes close</a></li>
+  <li><a href="#returning-multiple-values" id="toc-returning-multiple-values" class="nav-link" data-scroll-target="#returning-multiple-values"><span class="header-section-number">9.4.3</span> Returning multiple values</a></li>
+  </ul></li>
+  <li><a href="#global-and-local-variables-with-respect-to-a-function" id="toc-global-and-local-variables-with-respect-to-a-function" class="nav-link" data-scroll-target="#global-and-local-variables-with-respect-to-a-function"><span class="header-section-number">9.5</span> Global and local variables with respect to a function</a>
+  <ul class="collapse">
+  <li><a href="#changing-a-global-variable-from-inside-a-function" id="toc-changing-a-global-variable-from-inside-a-function" class="nav-link" data-scroll-target="#changing-a-global-variable-from-inside-a-function"><span class="header-section-number">9.5.1</span> Changing a global variable from inside a function</a></li>
+  </ul></li>
+  <li><a href="#checking-the-inputs-of-a-function" id="toc-checking-the-inputs-of-a-function" class="nav-link" data-scroll-target="#checking-the-inputs-of-a-function"><span class="header-section-number">9.6</span> Checking the inputs of a function</a></li>
+  <li><a href="#vectorization-and-anonymous-functions" id="toc-vectorization-and-anonymous-functions" class="nav-link" data-scroll-target="#vectorization-and-anonymous-functions"><span class="header-section-number">9.7</span> Vectorization and anonymous functions</a>
+  <ul class="collapse">
+  <li><a href="#making-a-function-vectorized-with-ifelse" id="toc-making-a-function-vectorized-with-ifelse" class="nav-link" data-scroll-target="#making-a-function-vectorized-with-ifelse"><span class="header-section-number">9.7.1</span> Making a function vectorized with <code>ifelse()</code></a></li>
+  <li><a href="#applying-a-function-to-each-element-with-sapply" id="toc-applying-a-function-to-each-element-with-sapply" class="nav-link" data-scroll-target="#applying-a-function-to-each-element-with-sapply"><span class="header-section-number">9.7.2</span> Applying a function to each element with <code>sapply()</code></a></li>
+  <li><a href="#anonymous-functions" id="toc-anonymous-functions" class="nav-link" data-scroll-target="#anonymous-functions"><span class="header-section-number">9.7.3</span> Anonymous functions</a></li>
+  </ul></li>
+  <li><a href="#built-in-r-functions" id="toc-built-in-r-functions" class="nav-link" data-scroll-target="#built-in-r-functions"><span class="header-section-number">9.8</span> Built-in R functions</a></li>
+  <li><a href="#r-packages" id="toc-r-packages" class="nav-link" data-scroll-target="#r-packages"><span class="header-section-number">9.9</span> R packages</a>
+  <ul class="collapse">
+  <li><a href="#generating-random-numbers" id="toc-generating-random-numbers" class="nav-link" data-scroll-target="#generating-random-numbers"><span class="header-section-number">9.9.1</span> Generating random numbers</a></li>
+  <li><a href="#practice-exercise-2" id="toc-practice-exercise-2" class="nav-link" data-scroll-target="#practice-exercise-2"><span class="header-section-number">9.9.2</span> Practice exercise 2</a></li>
+  </ul></li>
+  <li><a href="#more-practice-exercises" id="toc-more-practice-exercises" class="nav-link" data-scroll-target="#more-practice-exercises"><span class="header-section-number">9.10</span> More practice exercises</a>
+  <ul class="collapse">
+  <li><a href="#practice-exercise-3" id="toc-practice-exercise-3" class="nav-link" data-scroll-target="#practice-exercise-3"><span class="header-section-number">9.10.1</span> Practice exercise 3</a></li>
+  <li><a href="#practice-exercise-4" id="toc-practice-exercise-4" class="nav-link" data-scroll-target="#practice-exercise-4"><span class="header-section-number">9.10.2</span> Practice exercise 4</a></li>
+  </ul></li>
+  <li><a href="#summary-r-vs.-python-function-syntax" id="toc-summary-r-vs.-python-function-syntax" class="nav-link" data-scroll-target="#summary-r-vs.-python-function-syntax"><span class="header-section-number">9.11</span> Summary: R vs.&nbsp;Python function syntax</a></li>
   </ul>
 </nav>
     </div>
@@ -4360,8 +4394,15 @@ window.Quarto = {
 </header>
 
 
-<section id="defining-a-function" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="defining-a-function"><span class="header-section-number">9.1</span> Defining a function</h2>
+<section id="introduction" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">9.1</span> Introduction</h2>
+<p>A function is a named piece of code that does one specific job. A function can take inputs, called <em>arguments</em>, and it can give back a result, called its <em>return value</em>. You have already used many R functions, such as <code>print()</code>, <code>c()</code> and <code>mean()</code>. In this chapter you will learn to write your own.</p>
+<p>Writing a function for code you use often has the same benefits in R as in Python. You write the code once and call it by name wherever it is needed. The program becomes shorter and easier to read, and when the code needs fixing, it only has to be fixed in one place. A function written for one analysis can also be reused in the next one.</p>
+<p>R was designed for data analysis, and nearly everything you do in R is a function call. Even <code>+</code> and <code>[</code> are functions behind the scenes. Learning to write functions is therefore one of the most useful steps in learning R.</p>
+<p>Throughout this chapter, the R code is compared with the Python code from the Python chapter on functions. Most ideas are the same in both languages. The comparisons point out where the syntax or the behavior is different.</p>
+</section>
+<section id="defining-a-function" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="defining-a-function"><span class="header-section-number">9.2</span> Defining a function</h2>
 <p>Functions in R are defined using the keyword <code>function()</code>. All the statements within a function are enclosed with <code>{}</code> braces. Look at the function defined below. It takes an integer as an argument, and prints whether the integer is odd or even.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>odd_even <span class="ot">&lt;-</span> <span class="cf">function</span>(intgr) {</span>
@@ -4455,26 +4496,169 @@ window.Quarto = {
 </ul>
 </div>
 </div>
-<section id="practice-exercise" class="level3" data-number="9.1.1">
-<h3 data-number="9.1.1" class="anchored" data-anchor-id="practice-exercise"><span class="header-section-number">9.1.1</span> Practice exercise</h3>
-<p>Write a function that returns all prime numbers between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are parameters of the function.</p>
+</section>
+<section id="parameters-and-arguments-of-a-function" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="parameters-and-arguments-of-a-function"><span class="header-section-number">9.3</span> Parameters and arguments of a function</h2>
+<p>The variables listed in a function definition, such as <code>intgr</code> in <code>odd_even</code>, are called the function’s <em>parameters</em>. The values given to them when the function is called, such as <code>3</code> in <code>odd_even(3)</code>, are called <em>arguments</em>. R and Python use these terms the same way.</p>
+<section id="calling-a-function-without-a-required-argument" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="calling-a-function-without-a-required-argument"><span class="header-section-number">9.3.1</span> Calling a function without a required argument</h3>
+<p>The function <code>odd_even()</code> needs an argument. If it is called without one, R stops with an error:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>prime <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  prime_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>()</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (number <span class="cf">in</span> a<span class="sc">:</span>b) {</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    prime <span class="ot">=</span> <span class="dv">1</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (factor <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>(number <span class="sc">-</span> <span class="dv">1</span>)) {</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (number <span class="sc">%%</span> factor <span class="sc">==</span> <span class="dv">0</span>) {</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        prime <span class="ot">=</span> <span class="dv">0</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (prime <span class="sc">==</span> <span class="dv">1</span>) prime_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>(prime_numbers, number)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(prime_numbers)</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">prime</span>(<span class="dv">40</span>, <span class="dv">60</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">odd_even</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in odd_even(): argument "intgr" is missing, with no default</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Python reports the problem as soon as the function is called:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>odd_even()</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># TypeError: odd_even() missing 1 required positional argument: 'intgr'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>R reports it only when the function reaches a line that <em>uses</em> the missing argument. This is called <em>lazy evaluation</em>. R evaluates an argument only when it is needed. A function that never uses an argument runs without error even when that argument is missing:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>greet <span class="ot">&lt;-</span> <span class="cf">function</span>(name, unused) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"Hello"</span>, name))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">greet</span>(<span class="st">"Maria"</span>)   <span class="co"># no error, because 'unused' is never used</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Hello Maria"</code></pre>
+</div>
+</div>
+<p>The same function in Python would fail, because every parameter without a default value must be given an argument.</p>
+</div>
+</div>
+</section>
+<section id="function-with-a-parameter-having-a-default-value" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="function-with-a-parameter-having-a-default-value"><span class="header-section-number">9.3.2</span> Function with a parameter having a default value</h3>
+<p>To avoid errors like the one above, a parameter can be given a default value in the function definition. The syntax is the same as in Python: <code>parameter = value</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>odd_even <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">intgr =</span> <span class="dv">0</span>) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (intgr <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="st">"even"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="st">"odd"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">odd_even</span>()    <span class="co"># uses the default value, 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "even"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">odd_even</span>(<span class="dv">7</span>)   <span class="co"># uses the argument, 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "odd"</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> odd_even(intgr<span class="op">=</span><span class="dv">0</span>):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The only differences are style conventions. In R, spaces around <code>=</code> are recommended (<code>intgr = 0</code>). In Python, the convention for default values is no spaces (<code>intgr=0</code>).</p>
+<p>In R, a default value can also be calculated from other parameters, for example <code>function(x, n = length(x))</code>. Because of lazy evaluation, <code>length(x)</code> is calculated when <code>n</code> is first used. Python evaluates default values only once, when the function is defined, so this does not work in Python.</p>
+</div>
+</div>
+</section>
+<section id="function-with-multiple-parameters" class="level3" data-number="9.3.3">
+<h3 data-number="9.3.3" class="anchored" data-anchor-id="function-with-multiple-parameters"><span class="header-section-number">9.3.3</span> Function with multiple parameters</h3>
+<p>A function can have as many parameters as needed, separated by commas. The function below takes two strings and prints them joined with a space in between:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>concat_string <span class="ot">&lt;-</span> <span class="cf">function</span>(string1, string2) {</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">paste</span>(string1, string2))</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">concat_string</span>(<span class="st">"Hi"</span>, <span class="st">"there"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Hi there"</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> concat_string(string1, string2):</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(string1 <span class="op">+</span> <span class="st">' '</span> <span class="op">+</span> string2)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>concat_string(<span class="st">"Hi"</span>, <span class="st">"there"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Python joins strings with <code>+</code>. In R, <code>+</code> only works with numbers, so joining strings with it gives an error:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="st">"Hi"</span> <span class="sc">+</span> <span class="st">"there"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in "Hi" + "there": non-numeric argument to binary operator</code></pre>
+</div>
+</div>
+<p>R joins strings with <code>paste()</code>, which puts a space between them by default. <code>paste0()</code> joins them with nothing in between, and the <code>sep</code> argument sets any other separator:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="st">"Hi"</span>, <span class="st">"there"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Hi there"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste0</span>(<span class="st">"Hi"</span>, <span class="st">"there"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Hithere"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="st">"2026"</span>, <span class="st">"12"</span>, <span class="st">"05"</span>, <span class="at">sep =</span> <span class="st">"-"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "2026-12-05"</code></pre>
+</div>
+</div>
+<p><code>paste()</code> also converts numbers to text automatically, as in <code>paste("Total:", 5)</code>. In Python, <code>"Total: " + 5</code> gives an error, and the number must first be converted with <code>str(5)</code>.</p>
+</div>
+</div>
+</section>
+<section id="calling-a-function-with-named-arguments" class="level3" data-number="9.3.4">
+<h3 data-number="9.3.4" class="anchored" data-anchor-id="calling-a-function-with-named-arguments"><span class="header-section-number">9.3.4</span> Calling a function with named arguments</h3>
+<p>When a function is called, the arguments are matched to the parameters by position: the first argument goes to the first parameter, and so on. Arguments can also be given by name, and then their order does not matter:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">concat_string</span>(<span class="at">string2 =</span> <span class="st">"there"</span>, <span class="at">string1 =</span> <span class="st">"Hi"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Hi there"</code></pre>
+</div>
+</div>
+<p>Naming arguments makes code easier to read, especially for functions with many parameters. For example, <code>round(3.14159, digits = 2)</code> is clearer than <code>round(3.14159, 2)</code>. Python supports named arguments in the same way, but with <code>=</code> written without spaces: <code>concat_string(string2="there", string1="Hi")</code>.</p>
+</section>
+<section id="practice-exercise-1" class="level3" data-number="9.3.5">
+<h3 data-number="9.3.5" class="anchored" data-anchor-id="practice-exercise-1"><span class="header-section-number">9.3.5</span> Practice exercise 1</h3>
+<p>Write a function that returns all prime numbers between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are parameters of the function.</p>
+<p><strong>Solution:</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>prime <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  prime_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>()</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (number <span class="cf">in</span> a<span class="sc">:</span>b) {</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    prime <span class="ot">=</span> <span class="dv">1</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (factor <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>(number <span class="sc">-</span> <span class="dv">1</span>)) {</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (number <span class="sc">%%</span> factor <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>        prime <span class="ot">=</span> <span class="dv">0</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (prime <span class="sc">==</span> <span class="dv">1</span>) prime_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>(prime_numbers, number)</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(prime_numbers)</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="fu">prime</span>(<span class="dv">40</span>, <span class="dv">60</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 41 43 47 53 59</code></pre>
 </div>
@@ -4490,19 +4674,19 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>Here is a Python version of the R function above. Unlike the solution in the Python chapter, it <em>returns</em> the prime numbers instead of printing them:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prime(a, b):</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    prime_numbers <span class="op">=</span> []</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(a, b <span class="op">+</span> <span class="dv">1</span>):</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        is_prime <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> factor <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, number):</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> number <span class="op">%</span> factor <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>                is_prime <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>                <span class="cf">break</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> is_prime:</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>            prime_numbers.append(number)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> prime_numbers</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>prime(<span class="dv">40</span>, <span class="dv">60</span>)    <span class="co"># [41, 43, 47, 53, 59]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prime(a, b):</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    prime_numbers <span class="op">=</span> []</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(a, b <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>        is_prime <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> factor <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, number):</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> number <span class="op">%</span> factor <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>                is_prime <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>                <span class="cf">break</span></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> is_prime:</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>            prime_numbers.append(number)</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> prime_numbers</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>prime(<span class="dv">40</span>, <span class="dv">60</span>)    <span class="co"># [41, 43, 47, 53, 59]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -4567,25 +4751,6 @@ window.Quarto = {
 <p>Note: the R function uses <code>1</code> and <code>0</code> as flags, and the Python version uses <code>True</code> and <code>False</code>. Both work in both languages, but logical values make the intent clearer (<code>is_prime &lt;- TRUE</code> in R).</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Implicit return in R
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>If an R function has no <code>return()</code>, it returns the value of the <strong>last expression it evaluated</strong>. So the last line of <code>prime()</code> could have been just <code>prime_numbers</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>prime <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  ...</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  prime_numbers      <span class="co"># same as return(prime_numbers)</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Python works differently. A function without a <code>return</code> statement returns <code>None</code>. If the last line of the Python function were just <code>prime_numbers</code>, it would do nothing, and <code>prime(40, 60)</code> would return <code>None</code>.</p>
-<p>Many R programmers use the implicit return and keep <code>return()</code> for exiting a function early. Both styles are correct.</p>
-</div>
-</div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4603,28 +4768,914 @@ window.Quarto = {
 <li>For <code>number = 1</code>, the inner loop runs over <code>2:0</code>, which is <code>2 1 0</code>. <code>1 %% 0</code> is <code>NaN</code>, so <code>if (NaN == 0)</code> stops with the error <em>missing value where TRUE/FALSE needed</em>.</li>
 </ul>
 <p>The Python version does not have the first problem, because <code>range(2, 2)</code> is empty, and Python handles the number 2 correctly without any special case. One way to fix the R function is to skip numbers less than 2, and to loop over <code>seq_len(number - 2) + 1</code>. That gives <code>2, 3, ..., number - 1</code>, and an empty sequence when <code>number</code> is 2:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>prime <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  prime_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>()</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (number <span class="cf">in</span> a<span class="sc">:</span>b) {</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (number <span class="sc">&lt;</span> <span class="dv">2</span>) <span class="cf">next</span>                       <span class="co"># 0 and 1 are not prime</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    is_prime <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (factor <span class="cf">in</span> <span class="fu">seq_len</span>(number <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="dv">1</span>) {  <span class="co"># 2, 3, ..., number - 1</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (number <span class="sc">%%</span> factor <span class="sc">==</span> <span class="dv">0</span>) {</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        is_prime <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span>                                  <span class="co"># no need to check further</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (is_prime) prime_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>(prime_numbers, number)</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  prime_numbers</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>prime <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  prime_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>()</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (number <span class="cf">in</span> a<span class="sc">:</span>b) {</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (number <span class="sc">&lt;</span> <span class="dv">2</span>) <span class="cf">next</span>                       <span class="co"># 0 and 1 are not prime</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    is_prime <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (factor <span class="cf">in</span> <span class="fu">seq_len</span>(number <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="dv">1</span>) {  <span class="co"># 2, 3, ..., number - 1</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (number <span class="sc">%%</span> factor <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>        is_prime <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span>                                  <span class="co"># no need to check further</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (is_prime) prime_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>(prime_numbers, number)</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>  prime_numbers</span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a><span class="fu">prime</span>(<span class="dv">1</span>, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2 3 5 7</code></pre>
+</div>
+</div>
 </div>
 </div>
 </section>
 </section>
-<section id="summary-r-vs.-python-function-syntax" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="summary-r-vs.-python-function-syntax"><span class="header-section-number">9.2</span> Summary: R vs.&nbsp;Python function syntax</h2>
-<p>The table below lists the function concepts covered in the Python chapter, with the R equivalent for each.</p>
+<section id="functions-that-return-objects" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="functions-that-return-objects"><span class="header-section-number">9.4</span> Functions that return objects</h2>
+<p>So far, the <code>odd_even()</code> function prints its result, and the result is then lost. To use the result later in the program, the function should <em>return</em> it. A returned value can be saved in a variable:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>odd_even <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">intgr =</span> <span class="dv">0</span>) {</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (intgr <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="st">"even"</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="st">"odd"</span>)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>response <span class="ot">&lt;-</span> <span class="fu">odd_even</span>(<span class="dv">3</span>)</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>response</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "odd"</code></pre>
+</div>
+</div>
+<p>As in Python, the function stops as soon as <code>return()</code> runs. Any code after it in the function is skipped.</p>
+<section id="implicit-return" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="implicit-return"><span class="header-section-number">9.4.1</span> Implicit return</h3>
+<p>If an R function has no <code>return()</code>, it returns the value of the <strong>last expression it evaluated</strong>. The function below works exactly like the one above:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>odd_even <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">intgr =</span> <span class="dv">0</span>) {</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (intgr <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"even"</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"odd"</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="fu">odd_even</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "even"</code></pre>
+</div>
+</div>
+<p>Here, the last expression evaluated is either <code>"even"</code> or <code>"odd"</code>, depending on which branch of the <code>if</code> runs.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A Python function without a <code>return</code> statement returns <code>None</code>. If the strings <code>"even"</code> and <code>"odd"</code> were written without <code>return</code>, Python would ignore them, and the function would return <code>None</code>.</p>
+<p>Many R programmers use the implicit return for the last line of a function, and keep <code>return()</code> for exiting a function early. Both styles are correct. Being explicit is a good habit while learning.</p>
+</div>
+</div>
+</section>
+<section id="printing-is-not-returning-but-in-r-it-comes-close" class="level3" data-number="9.4.2">
+<h3 data-number="9.4.2" class="anchored" data-anchor-id="printing-is-not-returning-but-in-r-it-comes-close"><span class="header-section-number">9.4.2</span> Printing is not returning, but in R it comes close</h3>
+<p>In Python, <code>print()</code> returns <code>None</code>, so saving the result of a function that only prints gives <code>None</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> say_odd():</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"odd"</span>)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> say_odd()   <span class="co"># prints: odd</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)        <span class="co"># None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In R, <code>print()</code> returns the value it printed, without displaying it a second time. If <code>print()</code> is the last expression in a function, that value becomes the function’s return value:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>say_odd <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"odd"</span>)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">say_odd</span>()   <span class="co"># prints [1] "odd"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "odd"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>result                <span class="co"># the value "odd" was also returned</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "odd"</code></pre>
+</div>
+</div>
+<p>This is a side effect of how R works, not a recommended way to return a value. A function should print things for the reader and return values for the program, and the two should be kept separate.</p>
+</section>
+<section id="returning-multiple-values" class="level3" data-number="9.4.3">
+<h3 data-number="9.4.3" class="anchored" data-anchor-id="returning-multiple-values"><span class="header-section-number">9.4.3</span> Returning multiple values</h3>
+<p>An R function can return only one object. To return several values, put them in a <strong>list</strong>, usually with a name for each element:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>min_max <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">minimum =</span> <span class="fu">min</span>(x), <span class="at">maximum =</span> <span class="fu">max</span>(x))</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">min_max</span>(<span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">1</span>, <span class="dv">7</span>))</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>result</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$minimum
+[1] 1
+
+$maximum
+[1] 9</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>result<span class="sc">$</span>minimum</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>result[[<span class="st">"maximum"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9</code></pre>
+</div>
+</div>
+<p>The elements of the returned list are accessed by name, with <code>$</code> or <code>[[ ]]</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A Python function returns several values as a <em>tuple</em>, which can be unpacked into separate variables:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> min_max(x):</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">min</span>(x), <span class="bu">max</span>(x)</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>minimum, maximum <span class="op">=</span> min_max([<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">1</span>, <span class="dv">7</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>R has no unpacking. The list is saved in one variable, and the values are taken out by name. A Python function can return a dictionary instead (<code>return {"minimum": min(x), "maximum": max(x)}</code>). That is the closest match to R’s named list.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="global-and-local-variables-with-respect-to-a-function" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="global-and-local-variables-with-respect-to-a-function"><span class="header-section-number">9.5</span> Global and local variables with respect to a function</h2>
+<p>A variable created inside a function is <em>local</em> to that function. It exists only while the function runs and cannot be seen outside it. A variable created outside the function is <em>global</em> with respect to that function. If a variable with the same name exists both inside and outside a function, the local value is used inside the function, and the global value outside it. This works the same way in R and Python.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>var <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>sample_function <span class="ot">&lt;-</span> <span class="cf">function</span>(var) {</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"Local value of 'var' within 'sample_function()' ="</span>, var))</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_function</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Local value of 'var' within 'sample_function()' = 4"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"Global value of 'var' outside 'sample_function()' ="</span>, var))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Global value of 'var' outside 'sample_function()' = 5"</code></pre>
+</div>
+</div>
+<section id="changing-a-global-variable-from-inside-a-function" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="changing-a-global-variable-from-inside-a-function"><span class="header-section-number">9.5.1</span> Changing a global variable from inside a function</h3>
+<p>Assigning a value to a variable inside a function creates a local variable. It does not change the global variable with the same name:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>count <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>increment <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  count <span class="ot">&lt;-</span> count <span class="sc">+</span> <span class="dv">1</span>   <span class="co"># creates a local 'count'</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  count</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a><span class="fu">increment</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>count                  <span class="co"># the global 'count' is unchanged</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<p>Inside the function, <code>count + 1</code> uses the global value, 0, because no local <code>count</code> exists yet. The result is then saved in a new local variable <code>count</code>. The global variable stays 0.</p>
+<p>To change the global variable, use the <code>&lt;&lt;-</code> operator:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>increment_global <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  count <span class="ot">&lt;&lt;-</span> count <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="fu">increment_global</span>()</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The same <code>increment()</code> function behaves differently in Python:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> increment():</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> count <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>increment()</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a><span class="co"># UnboundLocalError: cannot access local variable 'count' where it is not associated with a value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Python sees that <code>count</code> is assigned inside the function, so it treats <code>count</code> as local in the <em>whole</em> function. On the right-hand side, the local <code>count</code> does not have a value yet, which causes the error. R looks up <code>count + 1</code> first, finds the global value, and only then creates the local variable.</p>
+<p>To change the global variable, Python uses the <code>global</code> keyword where R uses <code>&lt;&lt;-</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> increment_global():</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> count</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> count <span class="op">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In both languages, functions that change global variables are hard to understand and to debug. It is better to pass values in as arguments and to return the result: <code>count &lt;- increment(count)</code>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="checking-the-inputs-of-a-function" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="checking-the-inputs-of-a-function"><span class="header-section-number">9.6</span> Checking the inputs of a function</h2>
+<p>A function should give a clear error message when it is given unsuitable input. Otherwise it may fail with a confusing error, or worse, return a wrong answer without any error. For example, <code>odd_even(2.5)</code> returns <code>"odd"</code>, and <code>odd_even("4")</code> fails with <em>non-numeric argument to binary operator</em>, which does not say what the problem is.</p>
+<p>In R, <code>stop()</code> stops the function and displays an error message:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>odd_even <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">intgr =</span> <span class="dv">0</span>) {</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.numeric</span>(intgr) <span class="sc">||</span> <span class="fu">length</span>(intgr) <span class="sc">!=</span> <span class="dv">1</span> <span class="sc">||</span> intgr <span class="sc">%%</span> <span class="dv">1</span> <span class="sc">!=</span> <span class="dv">0</span>) {</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"'intgr' must be a single whole number"</span>)</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (intgr <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>) <span class="st">"even"</span> <span class="cf">else</span> <span class="st">"odd"</span></span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a><span class="fu">odd_even</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "even"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">odd_even</span>(<span class="fl">2.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in odd_even(2.5): 'intgr' must be a single whole number</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">odd_even</span>(<span class="st">"4"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in odd_even("4"): 'intgr' must be a single whole number</code></pre>
+</div>
+</div>
+<p><code>intgr %% 1 != 0</code> checks for a fractional part: whole numbers leave a remainder of 0 when divided by 1. The operator <code>||</code> means “or”. It stops checking at the first condition that is <code>TRUE</code>, so <code>intgr %% 1</code> is never calculated for text input.</p>
+<p>For simple checks, <code>stopifnot()</code> is shorter. It stops with an error if any of its conditions is <code>FALSE</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>average_speed <span class="ot">&lt;-</span> <span class="cf">function</span>(distance, time) {</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">is.numeric</span>(distance), <span class="fu">is.numeric</span>(time), time <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>  distance <span class="sc">/</span> time</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a><span class="fu">average_speed</span>(<span class="dv">100</span>, <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">average_speed</span>(<span class="dv">100</span>, <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in average_speed(100, 0): time &gt; 0 is not TRUE</code></pre>
+</div>
+</div>
+<p>To report a possible problem <em>without</em> stopping the function, use <code>warning()</code>. The function continues, and R displays the message as a warning.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Python raises an <em>exception</em>. The type of exception describes the kind of problem:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> odd_even(intgr<span class="op">=</span><span class="dv">0</span>):</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(intgr, <span class="bu">int</span>):</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">TypeError</span>(<span class="st">"'intgr' must be a whole number"</span>)</span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"even"</span> <span class="cf">if</span> intgr <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">"odd"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>R</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stop with an error</td>
+<td><code>stop("message")</code></td>
+<td><code>raise ValueError("message")</code> (or another exception type)</td>
+</tr>
+<tr class="even">
+<td>Quick check</td>
+<td><code>stopifnot(condition)</code></td>
+<td><code>assert condition</code> (but asserts can be turned off, so they should not be used to check user input)</td>
+</tr>
+<tr class="odd">
+<td>Warn and continue</td>
+<td><code>warning("message")</code></td>
+<td><code>warnings.warn("message")</code></td>
+</tr>
+<tr class="even">
+<td>Handle an error instead of stopping</td>
+<td><code>tryCatch()</code></td>
+<td><code>try</code> / <code>except</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="vectorization-and-anonymous-functions" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="vectorization-and-anonymous-functions"><span class="header-section-number">9.7</span> Vectorization and anonymous functions</h2>
+<p>Most built-in R functions work on whole vectors at once. For example, <code>sqrt(c(1, 4, 9))</code> returns <code>1 2 3</code>. This is called <em>vectorization</em>, and it is one of the biggest differences between R and Python.</p>
+<p>The <code>odd_even()</code> function above is <strong>not</strong> vectorized. Since R 4.2, <code>if</code> gives an error when its condition has more than one value:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>odd_even_simple <span class="ot">&lt;-</span> <span class="cf">function</span>(intgr) {</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (intgr <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>) <span class="st">"even"</span> <span class="cf">else</span> <span class="st">"odd"</span></span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a><span class="fu">odd_even_simple</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in if (intgr%%2 == 0) "even" else "odd": the condition has length &gt; 1</code></pre>
+</div>
+</div>
+<p><code>intgr %% 2 == 0</code> gives three values here, <code>FALSE TRUE FALSE</code>, and <code>if</code> needs exactly one.</p>
+<section id="making-a-function-vectorized-with-ifelse" class="level3" data-number="9.7.1">
+<h3 data-number="9.7.1" class="anchored" data-anchor-id="making-a-function-vectorized-with-ifelse"><span class="header-section-number">9.7.1</span> Making a function vectorized with <code>ifelse()</code></h3>
+<p><code>ifelse()</code> is a vectorized version of <code>if</code>/<code>else</code>. It checks the condition for each element, and takes the second argument where the condition is <code>TRUE</code> and the third where it is <code>FALSE</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>odd_even_vec <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(x <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"even"</span>, <span class="st">"odd"</span>)</span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a><span class="fu">odd_even_vec</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "odd"  "even" "odd"  "even" "odd"  "even"</code></pre>
+</div>
+</div>
+<p>The function now works on a single number and on a vector of any length, with no loop. Vectorized code is usually shorter, and much faster than a loop, especially for large vectors.</p>
+</section>
+<section id="applying-a-function-to-each-element-with-sapply" class="level3" data-number="9.7.2">
+<h3 data-number="9.7.2" class="anchored" data-anchor-id="applying-a-function-to-each-element-with-sapply"><span class="header-section-number">9.7.2</span> Applying a function to each element with <code>sapply()</code></h3>
+<p>If a function cannot easily be vectorized, <code>sapply()</code> calls it on each element of a vector and collects the results:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), odd_even_simple)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "odd"  "even" "odd" </code></pre>
+</div>
+</div>
+</section>
+<section id="anonymous-functions" class="level3" data-number="9.7.3">
+<h3 data-number="9.7.3" class="anchored" data-anchor-id="anonymous-functions"><span class="header-section-number">9.7.3</span> Anonymous functions</h3>
+<p>A function used only once, such as inside <code>sapply()</code>, does not need a name. It can be written directly where it is used, as an <em>anonymous function</em>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="cf">function</span>(x) x<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  1  4  9 16 25</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, \(x) x<span class="sc">^</span><span class="dv">2</span>)    <span class="co"># short form, available since R 4.1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  1  4  9 16 25</code></pre>
+</div>
+</div>
+<p>When the body of a function is a single expression, the braces <code>{ }</code> can be left out. That is true for named functions too: <code>square &lt;- function(x) x^2</code>.</p>
+<p>(In this example, <code>sapply()</code> is not needed at all: <code>(1:5)^2</code> gives the same result, because <code>^</code> is vectorized.)</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A plain Python function does not work on a list of numbers, and Python lists do not support arithmetic on all their elements at once:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>odd_even([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a><span class="co"># TypeError: unsupported operand type(s) for %: 'list' and 'int'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Python has three main ways to do the same job:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. A list comprehension (similar to sapply)</span></span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>[odd_even(n) <span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]]</span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. map() with an anonymous (lambda) function</span></span>
+<span id="cb82-5"><a href="#cb82-5" aria-hidden="true" tabindex="-1"></a><span class="bu">list</span>(<span class="bu">map</span>(<span class="kw">lambda</span> x: x<span class="op">**</span><span class="dv">2</span>, <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>)))</span>
+<span id="cb82-6"><a href="#cb82-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-7"><a href="#cb82-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. NumPy, which adds vectorization to Python</span></span>
+<span id="cb82-8"><a href="#cb82-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb82-9"><a href="#cb82-9" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">7</span>)</span>
+<span id="cb82-10"><a href="#cb82-10" aria-hidden="true" tabindex="-1"></a>np.where(x <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>, <span class="st">"even"</span>, <span class="st">"odd"</span>)    <span class="co"># like R's ifelse()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>R</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anonymous function</td>
+<td><code>function(x) x^2</code> or <code>\(x) x^2</code></td>
+<td><code>lambda x: x**2</code></td>
+</tr>
+<tr class="even">
+<td>Apply a function to each element</td>
+<td><code>sapply(x, f)</code></td>
+<td><code>[f(i) for i in x]</code> or <code>list(map(f, x))</code></td>
+</tr>
+<tr class="odd">
+<td>Vectorized if/else</td>
+<td><code>ifelse(cond, a, b)</code></td>
+<td><code>np.where(cond, a, b)</code></td>
+</tr>
+<tr class="even">
+<td>Vectorized arithmetic</td>
+<td>Built in: <code>x * 2</code></td>
+<td>Needs NumPy: <code>np.array(x) * 2</code></td>
+</tr>
+</tbody>
+</table>
+<p>In R, vectorization is built into the language. In Python, it comes from the NumPy library. With NumPy arrays, Python has the same problem as R with <code>if</code>: <code>if x % 2 == 0:</code> raises <em>ValueError: The truth value of an array with more than one element is ambiguous</em>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="built-in-r-functions" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="built-in-r-functions"><span class="header-section-number">9.8</span> Built-in R functions</h2>
+<p>The functions in this chapter so far were written by us. R also has a large set of functions that are always available without being defined or loaded. They are part of R’s <em>base</em> packages. For example, <code>max()</code> returns the largest of its arguments, and <code>round()</code> rounds a number:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">3.7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">3.14159</span>, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+</div>
+<p>To read the documentation for any function, type <code>?</code> before its name, for example <code>?round</code>. The documentation lists the function’s parameters, their default values, and examples.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Pitfall: <code>round(2.5)</code> is 2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">2.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">3.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+</div>
+<p>When a number is exactly halfway between two whole numbers, R rounds to the <em>even</em> one. This is an international standard (IEC 60559). It avoids the small upward bias that comes from always rounding halves up. Python does the same: <code>round(2.5)</code> is <code>2</code> and <code>round(3.5)</code> is <code>4</code>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Pitfall: <code>mean(1, 2, 3)</code> is 1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>max()</code> accepts any number of separate arguments, but <code>mean()</code> does not. Its first parameter, <code>x</code>, takes a single vector. The extra arguments are matched to its other parameters, <code>trim</code> and <code>na.rm</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)      <span class="co"># wrong: only 1 is used as the data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))   <span class="co"># right: the data is one vector</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+</div>
+<p>Always combine the values with <code>c()</code> first. Checking a function’s parameters with <code>?</code> helps avoid this kind of mistake.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Many basic functions have the same name in both languages, such as <code>max()</code>, <code>min()</code>, <code>sum()</code>, <code>round()</code> and <code>abs()</code>. Others differ:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>R</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Number of elements</td>
+<td><code>length(x)</code></td>
+<td><code>len(x)</code></td>
+</tr>
+<tr class="even">
+<td>Mean</td>
+<td><code>mean(x)</code> (built in)</td>
+<td>No built-in function: <code>sum(x) / len(x)</code>, <code>statistics.mean(x)</code> or <code>np.mean(x)</code></td>
+</tr>
+<tr class="odd">
+<td>Standard deviation</td>
+<td><code>sd(x)</code></td>
+<td><code>statistics.stdev(x)</code> or <code>np.std(x, ddof=1)</code></td>
+</tr>
+<tr class="even">
+<td>Sort</td>
+<td><code>sort(x)</code></td>
+<td><code>sorted(x)</code></td>
+</tr>
+<tr class="odd">
+<td>Convert to text</td>
+<td><code>as.character(5)</code></td>
+<td><code>str(5)</code></td>
+</tr>
+<tr class="even">
+<td>Convert to a number</td>
+<td><code>as.numeric("5")</code></td>
+<td><code>float("5")</code> or <code>int("5")</code></td>
+</tr>
+<tr class="odd">
+<td>Help</td>
+<td><code>?round</code> or <code>help(round)</code></td>
+<td><code>help(round)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Because R was built for statistics, many statistical functions are built in, such as <code>mean()</code>, <code>median()</code>, <code>sd()</code>, <code>var()</code>, <code>cor()</code>, <code>lm()</code> and <code>t.test()</code>. In Python, these come from modules and libraries.</p>
+</div>
+</div>
+</section>
+<section id="r-packages" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="r-packages"><span class="header-section-number">9.9</span> R packages</h2>
+<p>Beyond the built-in functions, thousands of <em>packages</em> written by R users add more functions. Packages are R’s version of Python’s libraries. Most are shared on <a href="https://cran.r-project.org/">CRAN</a>, the Comprehensive R Archive Network.</p>
+<p>Using a package takes two steps:</p>
+<ol type="1">
+<li><strong>Install it once</strong> on your computer with <code>install.packages()</code>.</li>
+<li><strong>Load it</strong> with <code>library()</code> in each R session where you use it.</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"dplyr"</span>)   <span class="co"># once per computer</span></span>
+<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)              <span class="co"># once per session</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A function from a package can also be called without loading the whole package, using <code>package::function()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>dplyr<span class="sc">::</span><span class="fu">filter</span>(mtcars, mpg <span class="sc">&gt;</span> <span class="dv">30</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The <code>::</code> form makes it clear which package a function comes from. It also avoids name conflicts. For example, loading <code>dplyr</code> hides R’s built-in <code>stats::filter()</code> function, and R displays a message saying so.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>R</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Install</td>
+<td><code>install.packages("dplyr")</code>, run inside R</td>
+<td><code>pip install pandas</code>, run in a terminal</td>
+</tr>
+<tr class="even">
+<td>Load</td>
+<td><code>library(dplyr)</code></td>
+<td><code>import pandas as pd</code></td>
+</tr>
+<tr class="odd">
+<td>Use a function</td>
+<td><code>filter(...)</code>, called directly by name</td>
+<td><code>pd.read_csv(...)</code>, called through the library’s name or alias</td>
+</tr>
+<tr class="even">
+<td>Give the package a short name</td>
+<td>Not available; use <code>dplyr::filter()</code> to be explicit</td>
+<td><code>import numpy as np</code></td>
+</tr>
+<tr class="odd">
+<td>Load only some functions</td>
+<td>Not usual in R</td>
+<td><code>from math import sqrt</code></td>
+</tr>
+</tbody>
+</table>
+<p>After <code>library()</code>, all of a package’s functions can be called directly by name. In Python, functions are usually called through the library’s name, such as <code>np.arange()</code>. This makes the source of each function clear, but makes the code longer.</p>
+<p>The Python chapter lists popular data science libraries. These are the closest R equivalents:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Purpose</th>
+<th>Python</th>
+<th>R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Numerical operations on arrays</td>
+<td>NumPy</td>
+<td>Built in (vectors and matrices)</td>
+</tr>
+<tr class="even">
+<td>Reading, cleaning and manipulating data</td>
+<td>Pandas</td>
+<td>Built-in data frames, plus <code>dplyr</code> and <code>tidyr</code> (part of the <code>tidyverse</code>) or <code>data.table</code></td>
+</tr>
+<tr class="odd">
+<td>Visualizing data</td>
+<td>Matplotlib, Seaborn</td>
+<td>Built-in graphics, <code>ggplot2</code></td>
+</tr>
+<tr class="even">
+<td>Scientific computing</td>
+<td>SciPy</td>
+<td>Built in (for example, <code>optim()</code> for optimization and <code>t.test()</code> for statistical tests), plus packages like <code>deSolve</code> for differential equations</td>
+</tr>
+<tr class="odd">
+<td>Machine learning, with a focus on prediction</td>
+<td>Scikit-learn</td>
+<td><code>tidymodels</code>, <code>caret</code></td>
+</tr>
+<tr class="even">
+<td>Statistical models, with a focus on inference</td>
+<td>Statsmodels</td>
+<td>Built in (<code>lm()</code>, <code>glm()</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="generating-random-numbers" class="level3" data-number="9.9.1">
+<h3 data-number="9.9.1" class="anchored" data-anchor-id="generating-random-numbers"><span class="header-section-number">9.9.1</span> Generating random numbers</h3>
+<p>Functions for random numbers are built into R, with no package needed. <code>sample()</code> picks random values from a vector, and <code>runif()</code> generates random real numbers from a uniform distribution:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)           <span class="co"># makes the random numbers reproducible</span></span>
+<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="dv">5</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">1</span>)        <span class="co"># one random integer from 5 to 10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="fu">runif</span>(<span class="dv">3</span>, <span class="at">min =</span> <span class="sc">-</span><span class="dv">5</span>, <span class="at">max =</span> <span class="dv">5</span>)   <span class="co"># three random real numbers between -5 and 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  4.370754 -2.138605  3.304476</code></pre>
+</div>
+</div>
+<p><code>set.seed()</code> makes R generate the same “random” numbers each time the code runs. This is important for analyses that other people need to reproduce.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>R</th>
+<th>Python (<code>random</code> library, imported as <code>rm</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Random integer from 5 to 10</td>
+<td><code>sample(5:10, 1)</code></td>
+<td><code>rm.randint(5, 10)</code></td>
+</tr>
+<tr class="even">
+<td>Random real number between -5 and 5</td>
+<td><code>runif(1, -5, 5)</code></td>
+<td><code>rm.uniform(-5, 5)</code></td>
+</tr>
+<tr class="odd">
+<td>10,000 random numbers</td>
+<td><code>runif(10000, -5, 5)</code> (vectorized)</td>
+<td>A loop, or <code>np.random.uniform(-5, 5, 10000)</code></td>
+</tr>
+<tr class="even">
+<td>Reproducibility</td>
+<td><code>set.seed(42)</code></td>
+<td><code>rm.seed(42)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both ranges, <code>5:10</code> and <code>randint(5, 10)</code>, include both ends. Seeds do not carry over between languages: <code>set.seed(42)</code> in R and <code>rm.seed(42)</code> in Python produce different numbers.</p>
+</div>
+</div>
+</section>
+<section id="practice-exercise-2" class="level3" data-number="9.9.2">
+<h3 data-number="9.9.2" class="anchored" data-anchor-id="practice-exercise-2"><span class="header-section-number">9.9.2</span> Practice exercise 2</h3>
+<p>Generate a random number between -5 and 5. Do this 10,000 times. Find the mean of all 10,000 random numbers generated.</p>
+<p><strong>Solution:</strong></p>
+<p>This solution uses a loop, like the Python solution:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a>total <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb103-3"><a href="#cb103-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10000</span>) {</span>
+<span id="cb103-4"><a href="#cb103-4" aria-hidden="true" tabindex="-1"></a>  total <span class="ot">&lt;-</span> total <span class="sc">+</span> <span class="fu">runif</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">5</span>, <span class="dv">5</span>)</span>
+<span id="cb103-5"><a href="#cb103-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb103-6"><a href="#cb103-6" aria-hidden="true" tabindex="-1"></a>total <span class="sc">/</span> <span class="dv">10000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.001679726</code></pre>
+</div>
+</div>
+<p>Since <code>runif()</code> is vectorized, the same calculation takes one line in R:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb105-2"><a href="#cb105-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">runif</span>(<span class="dv">10000</span>, <span class="sc">-</span><span class="dv">5</span>, <span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.001679726</code></pre>
+</div>
+</div>
+<p>The result is close to 0, the mean of a uniform distribution between -5 and 5. The two solutions give the same answer, apart from tiny rounding differences in the last decimal places. With the same seed, 10,000 calls to <code>runif(1, -5, 5)</code> produce the same numbers as one call to <code>runif(10000, -5, 5)</code>.</p>
+</section>
+</section>
+<section id="more-practice-exercises" class="level2" data-number="9.10">
+<h2 data-number="9.10" class="anchored" data-anchor-id="more-practice-exercises"><span class="header-section-number">9.10</span> More practice exercises</h2>
+<section id="practice-exercise-3" class="level3" data-number="9.10.1">
+<h3 data-number="9.10.1" class="anchored" data-anchor-id="practice-exercise-3"><span class="header-section-number">9.10.1</span> Practice exercise 3</h3>
+<p>Write a function called <code>summary_stats()</code> that takes a numeric vector and returns its mean and standard deviation. Add a parameter <code>na.rm</code> with the default value <code>FALSE</code>. When it is <code>TRUE</code>, missing values (<code>NA</code>) should be ignored. Test the function on <code>c(2, 4, 4, 4, 5, 5, 7, 9)</code> and on <code>c(2, 4, NA, 9)</code>.</p>
+<p><strong>Solution:</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>summary_stats <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">na.rm =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">is.numeric</span>(x))</span>
+<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">mean =</span> <span class="fu">mean</span>(x, <span class="at">na.rm =</span> na.rm),</span>
+<span id="cb107-4"><a href="#cb107-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">sd   =</span> <span class="fu">sd</span>(x, <span class="at">na.rm =</span> na.rm))</span>
+<span id="cb107-5"><a href="#cb107-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb107-6"><a href="#cb107-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb107-7"><a href="#cb107-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary_stats</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$mean
+[1] 5
+
+$sd
+[1] 2.13809</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary_stats</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="cn">NA</span>, <span class="dv">9</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$mean
+[1] NA
+
+$sd
+[1] NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary_stats</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="cn">NA</span>, <span class="dv">9</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$mean
+[1] 5
+
+$sd
+[1] 3.605551</code></pre>
+</div>
+</div>
+<p>The <code>na.rm</code> argument is passed on to <code>mean()</code> and <code>sd()</code>. <code>na.rm = na.rm</code> can look confusing: the name on the left is the parameter of <code>mean()</code>, and the value on the right is the argument of <code>summary_stats()</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb113"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statistics</span>
+<span id="cb113-2"><a href="#cb113-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb113-3"><a href="#cb113-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> summary_stats(x):</span>
+<span id="cb113-4"><a href="#cb113-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> statistics.mean(x), statistics.stdev(x)</span>
+<span id="cb113-5"><a href="#cb113-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb113-6"><a href="#cb113-6" aria-hidden="true" tabindex="-1"></a>m, s <span class="op">=</span> summary_stats([<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>])   <span class="co"># 5, 2.138...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>R’s <code>sd()</code> and Python’s <code>statistics.stdev()</code> both give the <em>sample</em> standard deviation, so the results match. Python has no <code>NA</code>. Missing values are usually stored as <code>None</code> or <code>float("nan")</code>, and they are handled by libraries such as Pandas, whose functions skip missing values by default. R’s functions return <code>NA</code> unless you set <code>na.rm = TRUE</code>, so that missing data is never silently ignored.</p>
+</div>
+</div>
+</section>
+<section id="practice-exercise-4" class="level3" data-number="9.10.2">
+<h3 data-number="9.10.2" class="anchored" data-anchor-id="practice-exercise-4"><span class="header-section-number">9.10.2</span> Practice exercise 4</h3>
+<p>Rewrite the prime number function from Practice exercise 1 in two parts:</p>
+<ol type="1">
+<li>A function <code>is_prime(n)</code> that returns <code>TRUE</code> if a single number <code>n</code> is prime and <code>FALSE</code> otherwise. Use a vectorized check instead of an inner loop. (Hint: <code>n</code> is prime if <code>n %% 2:k</code> has no zeros, where <code>k</code> is the square root of <code>n</code>, rounded down.)</li>
+<li>A function <code>primes(a, b)</code> that uses <code>is_prime()</code> and <code>sapply()</code> to return all primes between <code>a</code> and <code>b</code>, without any <code>for</code> loop.</li>
+</ol>
+<p><strong>Solution:</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>is_prime <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n <span class="sc">&lt;</span> <span class="dv">2</span>) <span class="fu">return</span>(<span class="cn">FALSE</span>)</span>
+<span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n <span class="sc">&lt;</span> <span class="dv">4</span>) <span class="fu">return</span>(<span class="cn">TRUE</span>)            <span class="co"># 2 and 3 are prime</span></span>
+<span id="cb114-4"><a href="#cb114-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">all</span>(n <span class="sc">%%</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">floor</span>(<span class="fu">sqrt</span>(n)) <span class="sc">!=</span> <span class="dv">0</span>)    <span class="co"># no factor between 2 and sqrt(n)</span></span>
+<span id="cb114-5"><a href="#cb114-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb114-6"><a href="#cb114-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb114-7"><a href="#cb114-7" aria-hidden="true" tabindex="-1"></a>primes <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
+<span id="cb114-8"><a href="#cb114-8" aria-hidden="true" tabindex="-1"></a>  numbers <span class="ot">&lt;-</span> a<span class="sc">:</span>b</span>
+<span id="cb114-9"><a href="#cb114-9" aria-hidden="true" tabindex="-1"></a>  numbers[<span class="fu">sapply</span>(numbers, is_prime)]</span>
+<span id="cb114-10"><a href="#cb114-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb114-11"><a href="#cb114-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb114-12"><a href="#cb114-12" aria-hidden="true" tabindex="-1"></a><span class="fu">primes</span>(<span class="dv">1</span>, <span class="dv">30</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  2  3  5  7 11 13 17 19 23 29</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a><span class="fu">primes</span>(<span class="dv">40</span>, <span class="dv">60</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 41 43 47 53 59</code></pre>
+</div>
+</div>
+<p>This solution uses several ideas from this chapter:</p>
+<ul>
+<li>An early <code>return()</code> handles the special cases.</li>
+<li>The implicit return gives the result of <code>all(...)</code>.</li>
+<li><code>sapply()</code> applies <code>is_prime()</code> to every number.</li>
+<li>A logical vector, <code>TRUE</code> where the number is prime, selects the primes from <code>numbers</code>.</li>
+</ul>
+<p>It only needs to check factors up to the square root of <code>n</code>: if <code>n</code> has a factor larger than its square root, it must also have one smaller than it.</p>
+<p>The special case for <code>n &lt; 4</code> is needed because of the pitfall above. For <code>n = 2</code>, <code>2:floor(sqrt(2))</code> would be <code>2:1</code>, which counts down.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comparison with Python
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb118"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> is_prime(n):</span>
+<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;</span> <span class="dv">2</span>:</span>
+<span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">all</span>(n <span class="op">%</span> f <span class="op">!=</span> <span class="dv">0</span> <span class="cf">for</span> f <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="bu">int</span>(n<span class="op">**</span><span class="fl">0.5</span>) <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-6"><a href="#cb118-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> primes(a, b):</span>
+<span id="cb118-7"><a href="#cb118-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [n <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(a, b <span class="op">+</span> <span class="dv">1</span>) <span class="cf">if</span> is_prime(n)]</span>
+<span id="cb118-8"><a href="#cb118-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-9"><a href="#cb118-9" aria-hidden="true" tabindex="-1"></a>primes(<span class="dv">1</span>, <span class="dv">30</span>)    <span class="co"># [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The Python version does not need a special case for 2 and 3, because <code>range(2, 2)</code> is empty, and <code>all()</code> of an empty sequence is <code>True</code>. The list comprehension does the work of both <code>sapply()</code> and the logical indexing in R.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="summary-r-vs.-python-function-syntax" class="level2" data-number="9.11">
+<h2 data-number="9.11" class="anchored" data-anchor-id="summary-r-vs.-python-function-syntax"><span class="header-section-number">9.11</span> Summary: R vs.&nbsp;Python function syntax</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -4670,19 +5721,19 @@ window.Quarto = {
 <td><code>f(y=2, x=1)</code></td>
 </tr>
 <tr class="odd">
+<td>Missing a required argument</td>
+<td>Error only when the argument is used (lazy evaluation)</td>
+<td>Error as soon as the function is called</td>
+</tr>
+<tr class="even">
 <td>Return a value</td>
 <td><code>return(x)</code>, or the last expression</td>
 <td><code>return x</code> (without <code>return</code>, the function returns <code>None</code>)</td>
 </tr>
-<tr class="even">
-<td>Return several values</td>
-<td>Usually a list: <code>return(list(mean = m, sd = s))</code></td>
-<td>Usually a tuple: <code>return m, s</code></td>
-</tr>
 <tr class="odd">
-<td>Missing a required argument</td>
-<td>Error only when the argument is used: <em>argument “x” is missing, with no default</em></td>
-<td>Error as soon as the function is called: <em>missing 1 required positional argument</em></td>
+<td>Return several values</td>
+<td>A named list: <code>list(min = a, max = b)</code></td>
+<td>A tuple: <code>return a, b</code></td>
 </tr>
 <tr class="even">
 <td>Local variables</td>
@@ -4695,23 +5746,43 @@ window.Quarto = {
 <td>The <code>global</code> keyword (generally best avoided)</td>
 </tr>
 <tr class="even">
-<td>Short anonymous function</td>
-<td><code>function(x) x^2</code>, or <code>\(x) x^2</code> (R 4.1 and later)</td>
-<td><code>lambda x: x**2</code></td>
+<td>Stop with an error</td>
+<td><code>stop("message")</code>, <code>stopifnot()</code></td>
+<td><code>raise ValueError("message")</code></td>
 </tr>
 <tr class="odd">
-<td>Load a library</td>
+<td>Anonymous function</td>
+<td><code>function(x) x^2</code> or <code>\(x) x^2</code></td>
+<td><code>lambda x: x**2</code></td>
+</tr>
+<tr class="even">
+<td>Apply a function to each element</td>
+<td><code>sapply(x, f)</code></td>
+<td><code>[f(i) for i in x]</code></td>
+</tr>
+<tr class="odd">
+<td>Vectorized if/else</td>
+<td><code>ifelse()</code></td>
+<td><code>np.where()</code></td>
+</tr>
+<tr class="even">
+<td>Install a package</td>
+<td><code>install.packages("dplyr")</code></td>
+<td><code>pip install pandas</code></td>
+</tr>
+<tr class="odd">
+<td>Load a package</td>
 <td><code>library(dplyr)</code></td>
 <td><code>import numpy as np</code></td>
 </tr>
 <tr class="even">
-<td>Call a function from a library without loading it</td>
+<td>Call a package function without loading it</td>
 <td><code>dplyr::filter()</code></td>
-<td>Not possible without an import; after importing, <code>np.arange()</code></td>
+<td>Not possible without an import</td>
 </tr>
 <tr class="odd">
 <td>Help for a function</td>
-<td><code>?round</code> or <code>help(round)</code></td>
+<td><code>?round</code></td>
 <td><code>help(round)</code></td>
 </tr>
 </tbody>
