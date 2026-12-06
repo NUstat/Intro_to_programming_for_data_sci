@@ -19,7 +19,7 @@ book:
       chapters:
         - Introduction to Jupyter Notebooks and programming in python.ipynb
         - Variable_expressions_statements.ipynb
-        - Control flow.ipynb
+        - control_flow_python.ipynb
         - functions_python.ipynb
         - data_structures-complete.ipynb
         - classes.ipynb
