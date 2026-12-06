@@ -8,6 +8,17 @@ editor_options:
   chunk_output_type: console
 ---
 
+## Introduction
+
+A function is a named piece of code that does one specific job. A function can take inputs, called *arguments*, and it can give back a result, called its *return value*. You have already used many R functions, such as `print()`, `c()` and `mean()`. In this chapter you will learn to write your own.
+
+Writing a function for code you use often has the same benefits in R as in Python. You write the code once and call it by name wherever it is needed. The program becomes shorter and easier to read, and when the code needs fixing, it only has to be fixed in one place. A function written for one analysis can also be reused in the next one.
+
+R was designed for data analysis, and nearly everything you do in R is a function call. Even `+` and `[` are functions behind the scenes. Learning to write functions is therefore one of the most useful steps in learning R.
+
+Throughout this chapter, the R code is compared with the Python code from the Python chapter on functions. Most ideas are the same in both languages. The comparisons point out where the syntax or the behavior is different.
+
+
 ## Defining a function
 
 Functions in R are defined using the keyword `function()`. All the statements within a function are enclosed with `{}` braces. Look at the function defined below. It takes an integer as an argument, and prints whether the integer is odd or even.
@@ -59,10 +70,127 @@ A few points are worth noting:
 :::
 
 
-### Practice exercise
+## Parameters and arguments of a function
+
+The variables listed in a function definition, such as `intgr` in `odd_even`, are called the function's *parameters*. The values given to them when the function is called, such as `3` in `odd_even(3)`, are called *arguments*. R and Python use these terms the same way.
+
+### Calling a function without a required argument
+
+The function `odd_even()` needs an argument. If it is called without one, R stops with an error:
+
+```{r}
+#| error: true
+odd_even()
+```
+
+::: {.callout-note}
+## Comparison with Python
+
+Python reports the problem as soon as the function is called:
+
+```python
+odd_even()
+# TypeError: odd_even() missing 1 required positional argument: 'intgr'
+```
+
+R reports it only when the function reaches a line that *uses* the missing argument. This is called *lazy evaluation*. R evaluates an argument only when it is needed. A function that never uses an argument runs without error even when that argument is missing:
+
+```{r}
+greet <- function(name, unused) {
+  print(paste("Hello", name))
+}
+greet("Maria")   # no error, because 'unused' is never used
+```
+
+The same function in Python would fail, because every parameter without a default value must be given an argument.
+:::
+
+### Function with a parameter having a default value
+
+To avoid errors like the one above, a parameter can be given a default value in the function definition. The syntax is the same as in Python: `parameter = value`.
+
+```{r}
+odd_even <- function(intgr = 0) {
+  if (intgr %% 2 == 0) {
+    print("even")
+  } else {
+    print("odd")
+  }
+}
+
+odd_even()    # uses the default value, 0
+odd_even(7)   # uses the argument, 7
+```
+
+::: {.callout-note}
+## Comparison with Python
+
+```python
+def odd_even(intgr=0):
+    ...
+```
+
+The only differences are style conventions. In R, spaces around `=` are recommended (`intgr = 0`). In Python, the convention for default values is no spaces (`intgr=0`).
+
+In R, a default value can also be calculated from other parameters, for example `function(x, n = length(x))`. Because of lazy evaluation, `length(x)` is calculated when `n` is first used. Python evaluates default values only once, when the function is defined, so this does not work in Python.
+:::
+
+### Function with multiple parameters
+
+A function can have as many parameters as needed, separated by commas. The function below takes two strings and prints them joined with a space in between:
+
+```{r}
+concat_string <- function(string1, string2) {
+  print(paste(string1, string2))
+}
+
+concat_string("Hi", "there")
+```
+
+::: {.callout-note}
+## Comparison with Python
+
+```python
+def concat_string(string1, string2):
+    print(string1 + ' ' + string2)
+
+concat_string("Hi", "there")
+```
+
+Python joins strings with `+`. In R, `+` only works with numbers, so joining strings with it gives an error:
+
+```{r}
+#| error: true
+"Hi" + "there"
+```
+
+R joins strings with `paste()`, which puts a space between them by default. `paste0()` joins them with nothing in between, and the `sep` argument sets any other separator:
+
+```{r}
+paste("Hi", "there")
+paste0("Hi", "there")
+paste("2026", "12", "05", sep = "-")
+```
+
+`paste()` also converts numbers to text automatically, as in `paste("Total:", 5)`. In Python, `"Total: " + 5` gives an error, and the number must first be converted with `str(5)`.
+:::
+
+### Calling a function with named arguments
+
+When a function is called, the arguments are matched to the parameters by position: the first argument goes to the first parameter, and so on. Arguments can also be given by name, and then their order does not matter:
+
+```{r}
+concat_string(string2 = "there", string1 = "Hi")
+```
+
+Naming arguments makes code easier to read, especially for functions with many parameters. For example, `round(3.14159, digits = 2)` is clearer than `round(3.14159, 2)`. Python supports named arguments in the same way, but with `=` written without spaces: `concat_string(string2="there", string1="Hi")`.
+
+
+### Practice exercise 1
 
 Write a function that returns all prime numbers between $a$ and $b$, where $a$ and $b$ are parameters of the function.
 
+**Solution:**
 
 ```{r}
 prime <- function(a, b) {
@@ -119,23 +247,6 @@ prime(40, 60)    # [41, 43, 47, 53, 59]
 Note: the R function uses `1` and `0` as flags, and the Python version uses `True` and `False`. Both work in both languages, but logical values make the intent clearer (`is_prime <- TRUE` in R).
 :::
 
-::: {.callout-tip}
-## Implicit return in R
-
-If an R function has no `return()`, it returns the value of the **last expression it evaluated**. So the last line of `prime()` could have been just `prime_numbers`:
-
-```r
-prime <- function(a, b) {
-  ...
-  prime_numbers      # same as return(prime_numbers)
-}
-```
-
-Python works differently. A function without a `return` statement returns `None`. If the last line of the Python function were just `prime_numbers`, it would do nothing, and `prime(40, 60)` would return `None`.
-
-Many R programmers use the implicit return and keep `return()` for exiting a function early. Both styles are correct.
-:::
-
 ::: {.callout-warning}
 ## Pitfall: `a:b` counts down when `b < a`
 
@@ -148,7 +259,7 @@ The function `prime()` above runs into this for small numbers. Try `prime(1, 10)
 
 The Python version does not have the first problem, because `range(2, 2)` is empty, and Python handles the number 2 correctly without any special case. One way to fix the R function is to skip numbers less than 2, and to loop over `seq_len(number - 2) + 1`. That gives `2, 3, ..., number - 1`, and an empty sequence when `number` is 2:
 
-```r
+```{r}
 prime <- function(a, b) {
   prime_numbers <- c()
   for (number in a:b) {
@@ -164,13 +275,580 @@ prime <- function(a, b) {
   }
   prime_numbers
 }
+prime(1, 10)
 ```
 :::
 
 
-## Summary: R vs. Python function syntax
+## Functions that return objects
 
-The table below lists the function concepts covered in the Python chapter, with the R equivalent for each.
+So far, the `odd_even()` function prints its result, and the result is then lost. To use the result later in the program, the function should *return* it. A returned value can be saved in a variable:
+
+```{r}
+odd_even <- function(intgr = 0) {
+  if (intgr %% 2 == 0) {
+    return("even")
+  } else {
+    return("odd")
+  }
+}
+
+response <- odd_even(3)
+response
+```
+
+As in Python, the function stops as soon as `return()` runs. Any code after it in the function is skipped.
+
+### Implicit return
+
+If an R function has no `return()`, it returns the value of the **last expression it evaluated**. The function below works exactly like the one above:
+
+```{r}
+odd_even <- function(intgr = 0) {
+  if (intgr %% 2 == 0) {
+    "even"
+  } else {
+    "odd"
+  }
+}
+
+odd_even(4)
+```
+
+Here, the last expression evaluated is either `"even"` or `"odd"`, depending on which branch of the `if` runs.
+
+::: {.callout-note}
+## Comparison with Python
+
+A Python function without a `return` statement returns `None`. If the strings `"even"` and `"odd"` were written without `return`, Python would ignore them, and the function would return `None`.
+
+Many R programmers use the implicit return for the last line of a function, and keep `return()` for exiting a function early. Both styles are correct. Being explicit is a good habit while learning.
+:::
+
+### Printing is not returning, but in R it comes close
+
+In Python, `print()` returns `None`, so saving the result of a function that only prints gives `None`:
+
+```python
+def say_odd():
+    print("odd")
+
+result = say_odd()   # prints: odd
+print(result)        # None
+```
+
+In R, `print()` returns the value it printed, without displaying it a second time. If `print()` is the last expression in a function, that value becomes the function's return value:
+
+```{r}
+say_odd <- function() {
+  print("odd")
+}
+
+result <- say_odd()   # prints [1] "odd"
+result                # the value "odd" was also returned
+```
+
+This is a side effect of how R works, not a recommended way to return a value. A function should print things for the reader and return values for the program, and the two should be kept separate.
+
+### Returning multiple values
+
+An R function can return only one object. To return several values, put them in a **list**, usually with a name for each element:
+
+```{r}
+min_max <- function(x) {
+  list(minimum = min(x), maximum = max(x))
+}
+
+result <- min_max(c(4, 9, 1, 7))
+result
+result$minimum
+result[["maximum"]]
+```
+
+The elements of the returned list are accessed by name, with `$` or `[[ ]]`.
+
+::: {.callout-note}
+## Comparison with Python
+
+A Python function returns several values as a *tuple*, which can be unpacked into separate variables:
+
+```python
+def min_max(x):
+    return min(x), max(x)
+
+minimum, maximum = min_max([4, 9, 1, 7])
+```
+
+R has no unpacking. The list is saved in one variable, and the values are taken out by name. A Python function can return a dictionary instead (`return {"minimum": min(x), "maximum": max(x)}`). That is the closest match to R's named list.
+:::
+
+
+## Global and local variables with respect to a function
+
+A variable created inside a function is *local* to that function. It exists only while the function runs and cannot be seen outside it. A variable created outside the function is *global* with respect to that function. If a variable with the same name exists both inside and outside a function, the local value is used inside the function, and the global value outside it. This works the same way in R and Python.
+
+```{r}
+var <- 5
+sample_function <- function(var) {
+  print(paste("Local value of 'var' within 'sample_function()' =", var))
+}
+
+sample_function(4)
+print(paste("Global value of 'var' outside 'sample_function()' =", var))
+```
+
+### Changing a global variable from inside a function
+
+Assigning a value to a variable inside a function creates a local variable. It does not change the global variable with the same name:
+
+```{r}
+count <- 0
+increment <- function() {
+  count <- count + 1   # creates a local 'count'
+  count
+}
+
+increment()
+count                  # the global 'count' is unchanged
+```
+
+Inside the function, `count + 1` uses the global value, 0, because no local `count` exists yet. The result is then saved in a new local variable `count`. The global variable stays 0.
+
+To change the global variable, use the `<<-` operator:
+
+```{r}
+increment_global <- function() {
+  count <<- count + 1
+}
+
+increment_global()
+count
+```
+
+::: {.callout-note}
+## Comparison with Python
+
+The same `increment()` function behaves differently in Python:
+
+```python
+count = 0
+def increment():
+    count = count + 1
+    return count
+
+increment()
+# UnboundLocalError: cannot access local variable 'count' where it is not associated with a value
+```
+
+Python sees that `count` is assigned inside the function, so it treats `count` as local in the *whole* function. On the right-hand side, the local `count` does not have a value yet, which causes the error. R looks up `count + 1` first, finds the global value, and only then creates the local variable.
+
+To change the global variable, Python uses the `global` keyword where R uses `<<-`:
+
+```python
+def increment_global():
+    global count
+    count = count + 1
+```
+
+In both languages, functions that change global variables are hard to understand and to debug. It is better to pass values in as arguments and to return the result: `count <- increment(count)`.
+:::
+
+
+## Checking the inputs of a function
+
+A function should give a clear error message when it is given unsuitable input. Otherwise it may fail with a confusing error, or worse, return a wrong answer without any error. For example, `odd_even(2.5)` returns `"odd"`, and `odd_even("4")` fails with *non-numeric argument to binary operator*, which does not say what the problem is.
+
+In R, `stop()` stops the function and displays an error message:
+
+```{r}
+#| error: true
+odd_even <- function(intgr = 0) {
+  if (!is.numeric(intgr) || length(intgr) != 1 || intgr %% 1 != 0) {
+    stop("'intgr' must be a single whole number")
+  }
+  if (intgr %% 2 == 0) "even" else "odd"
+}
+
+odd_even(4)
+odd_even(2.5)
+odd_even("4")
+```
+
+`intgr %% 1 != 0` checks for a fractional part: whole numbers leave a remainder of 0 when divided by 1. The operator `||` means "or". It stops checking at the first condition that is `TRUE`, so `intgr %% 1` is never calculated for text input.
+
+For simple checks, `stopifnot()` is shorter. It stops with an error if any of its conditions is `FALSE`:
+
+```{r}
+#| error: true
+average_speed <- function(distance, time) {
+  stopifnot(is.numeric(distance), is.numeric(time), time > 0)
+  distance / time
+}
+
+average_speed(100, 20)
+average_speed(100, 0)
+```
+
+To report a possible problem *without* stopping the function, use `warning()`. The function continues, and R displays the message as a warning.
+
+::: {.callout-note}
+## Comparison with Python
+
+Python raises an *exception*. The type of exception describes the kind of problem:
+
+```python
+def odd_even(intgr=0):
+    if not isinstance(intgr, int):
+        raise TypeError("'intgr' must be a whole number")
+    return "even" if intgr % 2 == 0 else "odd"
+```
+
+| | R | Python |
+|---|---|---|
+| Stop with an error | `stop("message")` | `raise ValueError("message")` (or another exception type) |
+| Quick check | `stopifnot(condition)` | `assert condition` (but asserts can be turned off, so they should not be used to check user input) |
+| Warn and continue | `warning("message")` | `warnings.warn("message")` |
+| Handle an error instead of stopping | `tryCatch()` | `try` / `except` |
+:::
+
+
+## Vectorization and anonymous functions
+
+Most built-in R functions work on whole vectors at once. For example, `sqrt(c(1, 4, 9))` returns `1 2 3`. This is called *vectorization*, and it is one of the biggest differences between R and Python.
+
+The `odd_even()` function above is **not** vectorized. Since R 4.2, `if` gives an error when its condition has more than one value:
+
+```{r}
+#| error: true
+odd_even_simple <- function(intgr) {
+  if (intgr %% 2 == 0) "even" else "odd"
+}
+
+odd_even_simple(c(1, 2, 3))
+```
+
+`intgr %% 2 == 0` gives three values here, `FALSE TRUE FALSE`, and `if` needs exactly one.
+
+### Making a function vectorized with `ifelse()`
+
+`ifelse()` is a vectorized version of `if`/`else`. It checks the condition for each element, and takes the second argument where the condition is `TRUE` and the third where it is `FALSE`:
+
+```{r}
+odd_even_vec <- function(x) {
+  ifelse(x %% 2 == 0, "even", "odd")
+}
+
+odd_even_vec(1:6)
+```
+
+The function now works on a single number and on a vector of any length, with no loop. Vectorized code is usually shorter, and much faster than a loop, especially for large vectors.
+
+### Applying a function to each element with `sapply()`
+
+If a function cannot easily be vectorized, `sapply()` calls it on each element of a vector and collects the results:
+
+```{r}
+sapply(c(1, 2, 3), odd_even_simple)
+```
+
+### Anonymous functions
+
+A function used only once, such as inside `sapply()`, does not need a name. It can be written directly where it is used, as an *anonymous function*:
+
+```{r}
+sapply(1:5, function(x) x^2)
+sapply(1:5, \(x) x^2)    # short form, available since R 4.1
+```
+
+When the body of a function is a single expression, the braces `{ }` can be left out. That is true for named functions too: `square <- function(x) x^2`.
+
+(In this example, `sapply()` is not needed at all: `(1:5)^2` gives the same result, because `^` is vectorized.)
+
+::: {.callout-note}
+## Comparison with Python
+
+A plain Python function does not work on a list of numbers, and Python lists do not support arithmetic on all their elements at once:
+
+```python
+odd_even([1, 2, 3])
+# TypeError: unsupported operand type(s) for %: 'list' and 'int'
+```
+
+Python has three main ways to do the same job:
+
+```python
+# 1. A list comprehension (similar to sapply)
+[odd_even(n) for n in [1, 2, 3]]
+
+# 2. map() with an anonymous (lambda) function
+list(map(lambda x: x**2, range(1, 6)))
+
+# 3. NumPy, which adds vectorization to Python
+import numpy as np
+x = np.arange(1, 7)
+np.where(x % 2 == 0, "even", "odd")    # like R's ifelse()
+```
+
+| | R | Python |
+|---|---|---|
+| Anonymous function | `function(x) x^2` or `\(x) x^2` | `lambda x: x**2` |
+| Apply a function to each element | `sapply(x, f)` | `[f(i) for i in x]` or `list(map(f, x))` |
+| Vectorized if/else | `ifelse(cond, a, b)` | `np.where(cond, a, b)` |
+| Vectorized arithmetic | Built in: `x * 2` | Needs NumPy: `np.array(x) * 2` |
+
+In R, vectorization is built into the language. In Python, it comes from the NumPy library. With NumPy arrays, Python has the same problem as R with `if`: `if x % 2 == 0:` raises *ValueError: The truth value of an array with more than one element is ambiguous*.
+:::
+
+
+## Built-in R functions
+
+The functions in this chapter so far were written by us. R also has a large set of functions that are always available without being defined or loaded. They are part of R's *base* packages. For example, `max()` returns the largest of its arguments, and `round()` rounds a number:
+
+```{r}
+max(1, 2, 3)
+round(3.7)
+round(3.14159, digits = 2)
+```
+
+To read the documentation for any function, type `?` before its name, for example `?round`. The documentation lists the function's parameters, their default values, and examples.
+
+::: {.callout-warning}
+## Pitfall: `round(2.5)` is 2
+
+```{r}
+round(2.5)
+round(3.5)
+```
+
+When a number is exactly halfway between two whole numbers, R rounds to the *even* one. This is an international standard (IEC 60559). It avoids the small upward bias that comes from always rounding halves up. Python does the same: `round(2.5)` is `2` and `round(3.5)` is `4`.
+:::
+
+::: {.callout-warning}
+## Pitfall: `mean(1, 2, 3)` is 1
+
+`max()` accepts any number of separate arguments, but `mean()` does not. Its first parameter, `x`, takes a single vector. The extra arguments are matched to its other parameters, `trim` and `na.rm`:
+
+```{r}
+mean(1, 2, 3)      # wrong: only 1 is used as the data
+mean(c(1, 2, 3))   # right: the data is one vector
+```
+
+Always combine the values with `c()` first. Checking a function's parameters with `?` helps avoid this kind of mistake.
+:::
+
+::: {.callout-note}
+## Comparison with Python
+
+Many basic functions have the same name in both languages, such as `max()`, `min()`, `sum()`, `round()` and `abs()`. Others differ:
+
+| Task | R | Python |
+|---|---|---|
+| Number of elements | `length(x)` | `len(x)` |
+| Mean | `mean(x)` (built in) | No built-in function: `sum(x) / len(x)`, `statistics.mean(x)` or `np.mean(x)` |
+| Standard deviation | `sd(x)` | `statistics.stdev(x)` or `np.std(x, ddof=1)` |
+| Sort | `sort(x)` | `sorted(x)` |
+| Convert to text | `as.character(5)` | `str(5)` |
+| Convert to a number | `as.numeric("5")` | `float("5")` or `int("5")` |
+| Help | `?round` or `help(round)` | `help(round)` |
+
+Because R was built for statistics, many statistical functions are built in, such as `mean()`, `median()`, `sd()`, `var()`, `cor()`, `lm()` and `t.test()`. In Python, these come from modules and libraries.
+:::
+
+
+## R packages
+
+Beyond the built-in functions, thousands of *packages* written by R users add more functions. Packages are R's version of Python's libraries. Most are shared on [CRAN](https://cran.r-project.org/), the Comprehensive R Archive Network.
+
+Using a package takes two steps:
+
+1. **Install it once** on your computer with `install.packages()`.
+2. **Load it** with `library()` in each R session where you use it.
+
+```{r}
+#| eval: false
+install.packages("dplyr")   # once per computer
+library(dplyr)              # once per session
+```
+
+A function from a package can also be called without loading the whole package, using `package::function()`:
+
+```{r}
+#| eval: false
+dplyr::filter(mtcars, mpg > 30)
+```
+
+The `::` form makes it clear which package a function comes from. It also avoids name conflicts. For example, loading `dplyr` hides R's built-in `stats::filter()` function, and R displays a message saying so.
+
+::: {.callout-note}
+## Comparison with Python
+
+| | R | Python |
+|---|---|---|
+| Install | `install.packages("dplyr")`, run inside R | `pip install pandas`, run in a terminal |
+| Load | `library(dplyr)` | `import pandas as pd` |
+| Use a function | `filter(...)`, called directly by name | `pd.read_csv(...)`, called through the library's name or alias |
+| Give the package a short name | Not available; use `dplyr::filter()` to be explicit | `import numpy as np` |
+| Load only some functions | Not usual in R | `from math import sqrt` |
+
+After `library()`, all of a package's functions can be called directly by name. In Python, functions are usually called through the library's name, such as `np.arange()`. This makes the source of each function clear, but makes the code longer.
+
+The Python chapter lists popular data science libraries. These are the closest R equivalents:
+
+| Purpose | Python | R |
+|---|---|---|
+| Numerical operations on arrays | NumPy | Built in (vectors and matrices) |
+| Reading, cleaning and manipulating data | Pandas | Built-in data frames, plus `dplyr` and `tidyr` (part of the `tidyverse`) or `data.table` |
+| Visualizing data | Matplotlib, Seaborn | Built-in graphics, `ggplot2` |
+| Scientific computing | SciPy | Built in (for example, `optim()` for optimization and `t.test()` for statistical tests), plus packages like `deSolve` for differential equations |
+| Machine learning, with a focus on prediction | Scikit-learn | `tidymodels`, `caret` |
+| Statistical models, with a focus on inference | Statsmodels | Built in (`lm()`, `glm()`) |
+:::
+
+### Generating random numbers
+
+Functions for random numbers are built into R, with no package needed. `sample()` picks random values from a vector, and `runif()` generates random real numbers from a uniform distribution:
+
+```{r}
+set.seed(42)           # makes the random numbers reproducible
+sample(5:10, 1)        # one random integer from 5 to 10
+runif(3, min = -5, max = 5)   # three random real numbers between -5 and 5
+```
+
+`set.seed()` makes R generate the same "random" numbers each time the code runs. This is important for analyses that other people need to reproduce.
+
+::: {.callout-note}
+## Comparison with Python
+
+| | R | Python (`random` library, imported as `rm`) |
+|---|---|---|
+| Random integer from 5 to 10 | `sample(5:10, 1)` | `rm.randint(5, 10)` |
+| Random real number between -5 and 5 | `runif(1, -5, 5)` | `rm.uniform(-5, 5)` |
+| 10,000 random numbers | `runif(10000, -5, 5)` (vectorized) | A loop, or `np.random.uniform(-5, 5, 10000)` |
+| Reproducibility | `set.seed(42)` | `rm.seed(42)` |
+
+Both ranges, `5:10` and `randint(5, 10)`, include both ends. Seeds do not carry over between languages: `set.seed(42)` in R and `rm.seed(42)` in Python produce different numbers.
+:::
+
+### Practice exercise 2
+
+Generate a random number between -5 and 5. Do this 10,000 times. Find the mean of all 10,000 random numbers generated.
+
+**Solution:**
+
+This solution uses a loop, like the Python solution:
+
+```{r}
+set.seed(1)
+total <- 0
+for (i in 1:10000) {
+  total <- total + runif(1, -5, 5)
+}
+total / 10000
+```
+
+Since `runif()` is vectorized, the same calculation takes one line in R:
+
+```{r}
+set.seed(1)
+mean(runif(10000, -5, 5))
+```
+
+The result is close to 0, the mean of a uniform distribution between -5 and 5. The two solutions give the same answer, apart from tiny rounding differences in the last decimal places. With the same seed, 10,000 calls to `runif(1, -5, 5)` produce the same numbers as one call to `runif(10000, -5, 5)`.
+
+
+## More practice exercises
+
+### Practice exercise 3
+
+Write a function called `summary_stats()` that takes a numeric vector and returns its mean and standard deviation. Add a parameter `na.rm` with the default value `FALSE`. When it is `TRUE`, missing values (`NA`) should be ignored. Test the function on `c(2, 4, 4, 4, 5, 5, 7, 9)` and on `c(2, 4, NA, 9)`.
+
+**Solution:**
+
+```{r}
+summary_stats <- function(x, na.rm = FALSE) {
+  stopifnot(is.numeric(x))
+  list(mean = mean(x, na.rm = na.rm),
+       sd   = sd(x, na.rm = na.rm))
+}
+
+summary_stats(c(2, 4, 4, 4, 5, 5, 7, 9))
+summary_stats(c(2, 4, NA, 9))
+summary_stats(c(2, 4, NA, 9), na.rm = TRUE)
+```
+
+The `na.rm` argument is passed on to `mean()` and `sd()`. `na.rm = na.rm` can look confusing: the name on the left is the parameter of `mean()`, and the value on the right is the argument of `summary_stats()`.
+
+::: {.callout-note}
+## Comparison with Python
+
+```python
+import statistics
+
+def summary_stats(x):
+    return statistics.mean(x), statistics.stdev(x)
+
+m, s = summary_stats([2, 4, 4, 4, 5, 5, 7, 9])   # 5, 2.138...
+```
+
+R's `sd()` and Python's `statistics.stdev()` both give the *sample* standard deviation, so the results match. Python has no `NA`. Missing values are usually stored as `None` or `float("nan")`, and they are handled by libraries such as Pandas, whose functions skip missing values by default. R's functions return `NA` unless you set `na.rm = TRUE`, so that missing data is never silently ignored.
+:::
+
+### Practice exercise 4
+
+Rewrite the prime number function from Practice exercise 1 in two parts:
+
+1. A function `is_prime(n)` that returns `TRUE` if a single number `n` is prime and `FALSE` otherwise. Use a vectorized check instead of an inner loop. (Hint: `n` is prime if `n %% 2:k` has no zeros, where `k` is the square root of `n`, rounded down.)
+2. A function `primes(a, b)` that uses `is_prime()` and `sapply()` to return all primes between `a` and `b`, without any `for` loop.
+
+**Solution:**
+
+```{r}
+is_prime <- function(n) {
+  if (n < 2) return(FALSE)
+  if (n < 4) return(TRUE)            # 2 and 3 are prime
+  all(n %% 2:floor(sqrt(n)) != 0)    # no factor between 2 and sqrt(n)
+}
+
+primes <- function(a, b) {
+  numbers <- a:b
+  numbers[sapply(numbers, is_prime)]
+}
+
+primes(1, 30)
+primes(40, 60)
+```
+
+This solution uses several ideas from this chapter:
+
+- An early `return()` handles the special cases.
+- The implicit return gives the result of `all(...)`.
+- `sapply()` applies `is_prime()` to every number.
+- A logical vector, `TRUE` where the number is prime, selects the primes from `numbers`.
+
+It only needs to check factors up to the square root of `n`: if `n` has a factor larger than its square root, it must also have one smaller than it.
+
+The special case for `n < 4` is needed because of the pitfall above. For `n = 2`, `2:floor(sqrt(2))` would be `2:1`, which counts down.
+
+::: {.callout-note}
+## Comparison with Python
+
+```python
+def is_prime(n):
+    if n < 2:
+        return False
+    return all(n % f != 0 for f in range(2, int(n**0.5) + 1))
+
+def primes(a, b):
+    return [n for n in range(a, b + 1) if is_prime(n)]
+
+primes(1, 30)    # [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+```
+
+The Python version does not need a special case for 2 and 3, because `range(2, 2)` is empty, and `all()` of an empty sequence is `True`. The list comprehension does the work of both `sapply()` and the logical indexing in R.
+:::
+
+
+## Summary: R vs. Python function syntax
 
 | Concept | R | Python |
 |---|---|---|
@@ -180,12 +858,16 @@ The table below lists the function concepts covered in the Python chapter, with 
 | Default value for a parameter | `f <- function(x = 0) { ... }` | `def f(x=0):` |
 | Multiple parameters | `f <- function(x, y) { ... }` | `def f(x, y):` |
 | Call with named arguments | `f(y = 2, x = 1)` | `f(y=2, x=1)` |
+| Missing a required argument | Error only when the argument is used (lazy evaluation) | Error as soon as the function is called |
 | Return a value | `return(x)`, or the last expression | `return x` (without `return`, the function returns `None`) |
-| Return several values | Usually a list: `return(list(mean = m, sd = s))` | Usually a tuple: `return m, s` |
-| Missing a required argument | Error only when the argument is used: *argument "x" is missing, with no default* | Error as soon as the function is called: *missing 1 required positional argument* |
+| Return several values | A named list: `list(min = a, max = b)` | A tuple: `return a, b` |
 | Local variables | Variables created inside a function are local | Variables created inside a function are local |
 | Change a global variable from inside a function | `<<-` (generally best avoided) | The `global` keyword (generally best avoided) |
-| Short anonymous function | `function(x) x^2`, or `\(x) x^2` (R 4.1 and later) | `lambda x: x**2` |
-| Load a library | `library(dplyr)` | `import numpy as np` |
-| Call a function from a library without loading it | `dplyr::filter()` | Not possible without an import; after importing, `np.arange()` |
-| Help for a function | `?round` or `help(round)` | `help(round)` |
+| Stop with an error | `stop("message")`, `stopifnot()` | `raise ValueError("message")` |
+| Anonymous function | `function(x) x^2` or `\(x) x^2` | `lambda x: x**2` |
+| Apply a function to each element | `sapply(x, f)` | `[f(i) for i in x]` |
+| Vectorized if/else | `ifelse()` | `np.where()` |
+| Install a package | `install.packages("dplyr")` | `pip install pandas` |
+| Load a package | `library(dplyr)` | `import numpy as np` |
+| Call a package function without loading it | `dplyr::filter()` | Not possible without an import |
+| Help for a function | `?round` | `help(round)` |
