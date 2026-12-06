@@ -325,7 +325,7 @@ A Python function without a `return` statement returns `None`. If the strings `"
 Many R programmers use the implicit return for the last line of a function, and keep `return()` for exiting a function early. Both styles are correct. Being explicit is a good habit while learning.
 :::
 
-### Printing is not returning, but in R it comes close
+### Printing versus returning
 
 In Python, `print()` returns `None`, so saving the result of a function that only prints gives `None`:
 
