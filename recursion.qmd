@@ -1,39 +1,79 @@
 ---
 title: "R: Recursion"
 format:
-    html:
-      toc: true
-      self-contained: true
-editor_options: 
+  html:
+    toc: true
+editor_options:
   chunk_output_type: console
 ---
 
 ## Recursion
 
-Recursion is a method of solving a problem by dividing it into smaller instances of the same problem. Recursion solves such problems by using functions that call themselves from within their own code. This forms a loop, where every time the function is called, it calls itself again and again. However, every time the function calls itself, it checks certain condition(s) which are the stopping condition(s). When such condition(s) are true the function will stop calling itself. These conditions are called the base case of the recursive function.
+Recursion is a method of solving a problem by dividing it into smaller instances of the same problem. A *recursive function* is a function that calls itself from within its own code. Each time the function calls itself, it works on a smaller version of the problem. Eventually the problem becomes so simple that it can be answered directly, and the function stops calling itself.
 
 Every recursive function must have at least two cases:
 
-**1. Base case:** This is the simplest case that can be answered directly, and the function does not call itself.
+**1. Base case:** This is the simplest case, which can be answered directly, without the function calling itself.
 
-**2. Recursive case:** This is a relatively more complex case that cannot be answered directly, but can be described as a smaller instance of the same problem. In this case, the function calls itself to answer the smaller problem. 
+**2. Recursive case:** This is a more complex case that cannot be answered directly, but can be described in terms of a smaller instance of the same problem. In this case, the function calls itself to answer the smaller problem.
 
-Below is an example, where we defined a function that computes the factorial of an integer by recursion.
-
+Below is an example, where we define a function that computes the factorial of a non-negative integer by recursion. The factorial of $n$ is $n! = n \times (n-1) \times \dots \times 2 \times 1$, and by definition, $0! = 1$. The key observation is that $n! = n \times (n-1)!$: the factorial of $n$ can be computed from the factorial of a smaller number.
 
 ```{r}
-factorial <- function(n) {
-  
+factorial_rec <- function(n) {
+
   # Base case
-  if (n == 1) return(1)    
-  
+  if (n == 0) return(1)
+
   # Recursive case
-  return(n * factorial(n - 1)) 
+  n * factorial_rec(n - 1)
 }
-factorial(5)
+factorial_rec(5)
 ```
 
-In the above example, the case $n=1$ is the base case, where the function does not need to call itself, and returns 1. All other cases, where $n>1$, and $n \in  \mathbb{Z}$ are recursive cases, where the function calls itself with a smaller instance of the same problem. 
+In the above example, the case $n = 0$ is the base case, where the function does not need to call itself, and returns 1. All other cases, where $n$ is a positive integer, are recursive cases, where the function calls itself with a smaller instance of the same problem.
+
+The function is named `factorial_rec`, and not `factorial`, because R already has a built-in function called `factorial()`. Defining our own `factorial` would replace the built-in one for the rest of the session.
+
+### Tracing a recursive function
+
+To see how recursion works, let us add a parameter `depth` that keeps track of how deeply nested each call is, and print a message when each call starts and ends. `strrep("  ", depth)` repeats two spaces `depth` times, to indent the messages:
+
+```{r}
+factorial_trace <- function(n, depth = 0) {
+  indent <- strrep("  ", depth)
+  cat(indent, "factorial_trace(", n, ") is called\n", sep = "")
+
+  if (n == 0) {
+    result <- 1
+  } else {
+    result <- n * factorial_trace(n - 1, depth + 1)
+  }
+
+  cat(indent, "factorial_trace(", n, ") returns ", result, "\n", sep = "")
+  result
+}
+factorial_trace(4)
+```
+
+The output shows the two phases of recursion:
+
+1. **Going down:** `factorial_trace(4)` cannot answer directly, so it calls `factorial_trace(3)`, which calls `factorial_trace(2)`, and so on, until the base case `factorial_trace(0)` is reached. At this point, five calls are in progress at the same time, each waiting for the answer from the call below it.
+2. **Coming back up:** The base case returns 1. Then each waiting call finishes its own multiplication, and returns its result to the call above it: $1 \times 1 = 1$, then $2 \times 1 = 2$, then $3 \times 2 = 6$, and finally $4 \times 6 = 24$.
+
+Written out, the computation is:
+
+$$
+\begin{aligned}
+4! &= 4 \times 3! \\
+   &= 4 \times (3 \times 2!) \\
+   &= 4 \times (3 \times (2 \times 1!)) \\
+   &= 4 \times (3 \times (2 \times (1 \times 0!))) \\
+   &= 4 \times (3 \times (2 \times (1 \times 1))) = 24
+\end{aligned}
+$$
+
+### Rules for a recursive function
 
 A recursive function must satisfy the following conditions:
 
@@ -41,221 +81,250 @@ A recursive function must satisfy the following conditions:
 
 2. There must be a base case that makes no recursive calls.
 
-3. When the function makes a recursive call, it should be to a simpler instance and make forward progress towards the base case.
+3. When the function makes a recursive call, it should be to a simpler instance of the problem, and make progress towards the base case.
 
-**Example:** Write a recursive function that returns the $n^{th}$ term of the Fibonacci sequence, where $n$ is an integer, and $n>0$. In a Fibonacci sequence, each number is the sum of the preceding two numbers, and the sequence starts from $0,1$. The sequence is as follows:
+If a function breaks these rules, it may call itself forever. For example, the function below uses $n = 1$ as its base case. This works for positive integers, but `factorial_bad(0)` calls `factorial_bad(-1)`, which calls `factorial_bad(-2)`, and so on. The base case is never reached:
+
+```{r}
+#| error: true
+factorial_bad <- function(n) {
+  if (n == 1) return(1)
+  n * factorial_bad(n - 1)
+}
+factorial_bad(0)
+```
+
+R keeps track of all the calls in progress, and stops with an error when there are too many of them (see [Space occupied by recursive calls](#space-occupied-by-recursive-calls) below). If you see an error like this, check that every input eventually reaches a base case.
+
+::: {.callout-note}
+## Comparison with Python
+
+Recursive functions are written in the same way in both languages. If a recursive function calls itself too many times, Python stops with a `RecursionError`. By default, Python allows about 1,000 nested calls. R's limit is set by the option `expressions`, which is 5,000 by default, and by the memory available for the calls. R stops with an error saying the evaluation is nested too deeply, or that C stack usage is too close to the limit.
+:::
+
+### Example: Fibonacci sequence
+
+**Example:** Write a recursive function that returns the $n^{th}$ term of the Fibonacci sequence, where $n$ is a positive integer. In a Fibonacci sequence, each number is the sum of the preceding two numbers, and the sequence starts from $0,1$. The sequence is as follows:
 
 $0, 1, 1, 2, 3, 5, 8, 13, 21, ...$
 
+The first two terms are the base cases: the 1st term is 0, and the 2nd term is 1. Every later term is the sum of the two terms before it:
+
 ```{r}
-fibonacci <- function(n) {
-  # Base case
-  if (n == 0 | n == 1) return(n)
-  
-  #Recursive case
-  return(fibonacci(n - 1) + fibonacci(n - 2))  
+fib <- function(n) {
+  # Base cases: the 1st term is 0, and the 2nd term is 1
+  if (n == 1 || n == 2) return(n - 1)
+
+  # Recursive case
+  fib(n - 1) + fib(n - 2)
 }
-#The function `fibonacci` prints the n+1th term of the fibonacci sequence when `n` is passed as an argument. Thus, we need to reduce `n` by 1 to print the nth term of the sequence. The function `nth_term` reduces `n` by 1 before passing `n` to the function `fibonacci()`.
-nth_term <- function(N) {
-  fibonacci(N - 1)
-}
-nth_term(7)
+fib(7)
 ```
 
+This function closely follows the mathematical definition of the sequence, which makes it easy to read. However, it is very slow, as the next section shows.
+
+### Why the recursive Fibonacci function is slow
+
+Each call to `fib()` (other than the base cases) makes *two* more calls. So the number of calls grows very quickly. Let us count them, with a global variable `call_count` that each call increases by 1, using `<<-` (see the chapter on functions):
+
+```{r}
+call_count <- 0
+fib_counted <- function(n) {
+  call_count <<- call_count + 1
+  if (n == 1 || n == 2) return(n - 1)
+  fib_counted(n - 1) + fib_counted(n - 2)
+}
+fib_counted(25)
+call_count
+```
+
+Computing the 25th term takes 150,049 calls! The reason is that the same terms are computed again and again. For example, `fib(25)` calls `fib(24)` and `fib(23)`, but `fib(24)` *also* calls `fib(23)`, so `fib(23)` is computed twice, `fib(22)` three times, `fib(21)` five times, and so on. These repeated computations are called *overlapping subproblems*.
+
+**Memoization:** The fix is to store each term the first time it is computed, and look it up instead of computing it again. This technique is called *memoization*. Below, the vector `memo` stores the terms computed so far, with `memo[n]` holding the $n^{th}$ term:
+
+```{r}
+memo <- c(0, 1)   # the 1st and 2nd terms
+
+fib_memo <- function(n) {
+  # If the nth term has already been computed, return it
+  if (n <= length(memo)) return(memo[n])
+
+  # Otherwise, compute it, and store it in memo for later use
+  value <- fib_memo(n - 1) + fib_memo(n - 2)
+  memo[n] <<- value
+  value
+}
+fib_memo(50)
+```
+
+Each term is now computed only once, so `fib_memo(50)` needs fewer than 100 calls, while `fib(50)` would need about 25 billion.
+
+The terms can also be computed with a loop, which is what the `for` loop in the chapter on control flow does. Let us compare the time taken by the recursive function and a loop, with `system.time()`. (The exact times depend on the computer.)
+
+```{r}
+fib_loop <- function(n) {
+  if (n == 1 || n == 2) return(n - 1)
+  n1 <- 0
+  n2 <- 1
+  for (i in seq_len(n - 2)) {
+    n3 <- n1 + n2
+    n1 <- n2
+    n2 <- n3
+  }
+  n2
+}
+
+system.time(fib(25))
+system.time(fib_loop(25))
+```
+
+The loop finishes almost instantly. The lesson is not that recursion is always slow: `factorial_rec()` makes only one call per step, and is fast. The problem is recursion that solves the same subproblems repeatedly.
 
 ### Practice exercise 1
 
-Write a recursive function that computes the sum of squares of the first $N$ natural numbers, where $N$ is a parameter to the function.
+Write a recursive function that computes the sum of squares of the first $N$ natural numbers, $1^2 + 2^2 + \dots + N^2$, where $N$ is a parameter to the function. Check that the sum of squares of the first 10 natural numbers is 385.
+
+::: {.callout-tip collapse="true"}
+## Solution
 
 ```{r}
-#| eval: false
-squares <- function(N)
-{
-  
-  # Base case
-  if(N == 1)  return(1)
-  
+sum_squares <- function(N) {
+
+  # Base case: the sum of no squares is 0
+  if (N == 0) return(0)
+
   # Recursive case
-  return(N ** 2 + squares(N - 1))
+  N^2 + sum_squares(N - 1)
 }
-squares(10)
+sum_squares(10)
 ```
+
+Using $N = 0$ as the base case, instead of $N = 1$, means the function also works when $N$ is 0.
+:::
 
 ### Practice exercise 2
 
-Write a function that counts the occurrence of digit $k$ in a given integer $n$ using recursion. The function has $n$ and $k$ as parameters.
+Write a recursive function that counts the occurrences of the digit $k$ in a given integer $n$. The function has $n$ and $k$ as parameters. How many times does the digit 0 appear in 8670800?
+
+::: {.callout-tip collapse="true"}
+## Solution
 
 ```{r}
-#| eval: false
-freq_digits <- function(n, d) {
-  if (n == 0) return(0)
-  digit <- n %% 10
-  n_int <- as.integer(n / 10)
-  if (digit == d) return(1 + freq_digits(n_int, d))
-  return(freq_digits(n_int, d))
+freq_digits <- function(n, k) {
+  n <- abs(n)              # handling negative numbers
+
+  # Base case: a single digit
+  if (n < 10) return(as.integer(n == k))
+
+  # Recursive case: check the last digit, and count in the remaining digits
+  last_digit <- n %% 10
+  (last_digit == k) + freq_digits(n %/% 10, k)
 }
-freq_digits(8670800,0)
+freq_digits(8670800, 0)
 ```
+
+A few details make this function work for all integers:
+
+- `n %% 10` gives the last digit, and `n %/% 10` removes it. (`as.integer(n / 10)` would also remove it, but it gives `NA` for numbers larger than about 2.1 billion, the integer limit in R.)
+- `abs(n)` handles negative numbers. Without it, `-123 %% 10` would be 7, not 3, because R's `%%` always gives a non-negative remainder for a positive divisor.
+- The base case is a single digit, not `n == 0`. With `n == 0` as the base case, `freq_digits(0, 0)` would return 0, though the number 0 has one zero.
+- `(last_digit == k)` is `TRUE` or `FALSE`, which count as 1 and 0 when added.
+:::
 
 ### Practice exercise 3
 
-Use recursion to write a function that accepts a word as an argument, and returns `TRUE` if the word is a palindrome, otherwise returns `FALSE`.
+Use recursion to write a function that accepts a word as an argument, and returns `TRUE` if the word is a palindrome, otherwise returns `FALSE`. A palindrome reads the same forwards and backwards, ignoring case, such as "Racecar".
 
+::: {.callout-tip collapse="true"}
+## Solution
 
 ```{r}
-#| eval: false
-word<-'racecar'
-palindrome <- function(word) {
-  if(nchar(word) <= 1) return(TRUE)
-  if(substr(word, 1, 1) == substr(word, nchar(word), nchar(word))) {
-    palindrome(substr(word, 2, nchar(word) - 1))
-  } else return(FALSE)
+is_palindrome <- function(word) {
+  word <- tolower(word)
+
+  # Base case: a word with 0 or 1 characters is a palindrome
+  if (nchar(word) <= 1) return(TRUE)
+
+  # If the first and last characters differ, it is not a palindrome
+  if (substr(word, 1, 1) != substr(word, nchar(word), nchar(word))) return(FALSE)
+
+  # Recursive case: check the word without its first and last characters
+  is_palindrome(substr(word, 2, nchar(word) - 1))
 }
-palindrome(word)
+is_palindrome("Racecar")
+is_palindrome("Recursion")
 ```
+:::
+
+### Practice exercise 4
+
+Write a recursive function `power(x, n)` that computes $x^n$ for a non-negative integer $n$, without using `^`. (Hint: $x^n = x \times x^{n-1}$, and $x^0 = 1$.) Check that `power(2, 10)` is 1024.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+```{r}
+power <- function(x, n) {
+  if (n == 0) return(1)       # Base case
+  x * power(x, n - 1)         # Recursive case
+}
+power(2, 10)
+```
+:::
+
+### Practice exercise 5
+
+Write a recursive function that reverses a string. For example, `reverse_string("stats")` should return `"stats"`, and `reverse_string("recursion")` should return `"noisrucer"`.
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The reverse of a string is the reverse of everything after its first character, followed by its first character:
+
+```{r}
+reverse_string <- function(s) {
+  if (nchar(s) <= 1) return(s)        # Base case
+  paste0(reverse_string(substr(s, 2, nchar(s))), substr(s, 1, 1))
+}
+reverse_string("recursion")
+```
+:::
 
 ## Space occupied by recursive calls
 
-Stack memory is a memory usage mechanism that allows the system memory to be used as temporary data storage that behaves as a first-in-last-out buffer. 
+While a function is running, R needs to remember its arguments and local variables, and where to continue when it finishes. This information is stored in an area of memory called the **call stack**. Each function call that is in progress has its own *frame* on the stack.
 
-When a recursive function is called in a programming language, the stack memory is used to keep track of each invocation of the function. Let's break down how stack memory is occupied during the execution of a recursive function:
+The trace of `factorial_trace(4)` above shows how the stack is used in recursion:
 
-### Function Call
+1. Each new call adds a frame on top of the stack. The frame holds that call's own value of `n`, so each call has its own `n`, independent of the others.
+2. The stack grows with each recursive call until the base case is reached. For `factorial_trace(4)`, five frames are on the stack at the deepest point: for $n$ = 4, 3, 2, 1 and 0.
+3. When a call returns, its frame is removed from the top of the stack, and its memory is freed. The call below it then continues where it left off, using the returned value.
 
-When a recursive function is called, a new stack frame is created on the call stack. The parameters, local variables, and return address are stored in this stack frame.
+Since the most recent call is always the first to finish, the stack works on a *last-in, first-out* basis, like a stack of plates.
 
-### Nested Calls
-
-If the recursive function makes another call to itself, a new stack frame is created for the new invocation. This process continues as long as the base case is not reached.
-
-### Stack Frames in Memory
-
-Each stack frame is pushed onto the top of the call stack, forming a chain of frames. The stack grows deeper with each recursive call.
-
-### Local Variables and Parameters
-
-Each invocation has its own set of local variables and parameters stored in its respective stack frame. These values are separate and independent for each level of recursion.
-
-### Return Addresses
-
-The return address of each invocation is stored in its stack frame. When a function call completes, the program knows where to return by using this address.
-
-### Base Case
-
-The recursion continues until the base case is reached. The base case is a condition that, when met, stops the recursive calls and starts unwinding the call stack.
-
-### Unwinding the Stack
-
-* As the base case is reached, the recursive calls start to complete, and the stack frames are popped off the call stack.
-
-* The return values are used to compute the final result as the stack unwinds.
-
-### Memory Deallocation
-
-* As each stack frame is popped off, the memory occupied by that frame is deallocated.
-
-* This process continues until the initial function call is reached.
-
-The function `CStack_info()` can be used to retrieve the stack memory occupied by the recursive calls. If the function is recursively called so many times such that the stack usage limit is reached, the program stops indicating a stack overflow error.
+The stack has a limited size. A recursive function that calls itself very many times, such as `factorial_bad(0)` above, fills it up, and R stops with an error. This is called a *stack overflow*. So a recursive solution can be limited in the size of problem it can solve, even when its logic is correct. In R, the function `Cstack_info()` shows the size of the stack, and how much of it is currently in use.
 
 ## Recursion vs iteration
 
-Recursion is typically used when the problem is naturally recursive (for e.g., generating a Fibonacci sequence), or the data is naturally recursive ( for e.g., filesystem). Recursive solutions can be easy to read and understand as compared to the corresponding iterative solution.
+Any problem that can be solved with recursion can also be solved with a loop (*iteration*), and vice versa. Which one to use depends on the problem.
 
-One downside of recursion is that it may take more space than an iterative solution. Building up a stack of recursive calls consumes memory temporarily, and the stack is limited in size, which may become a limit on the size of the problem that the recursive implementation can solve.
+**Recursion is a good choice when** the problem or the data has a naturally recursive structure: the solution is built from solutions to smaller versions of the same problem. Examples are nested data, such as folders within folders on a computer, or lists that contain lists. In such cases, a recursive solution is often shorter and easier to read than a loop.
 
-In the factorial examples below, we compare the stack memory occupied in case of recursion and iteration. Note that the space occupied continues to increase in case of recursion while remains a constant in case of iteration. The units of the `size` and `current` attributes are bytes.
+**Iteration is a good choice when** the problem is a simple repetition, such as adding up numbers. A loop avoids the overhead of function calls, and uses a fixed amount of memory, while recursion needs a new stack frame for each call.
 
-```{r}
-#| echo: false
-rm(list = ls())
-```
+The two approaches can be compared by how the time and memory they need grow with the size of the problem, $N$. For the factorial:
 
+- **Time:** Both approaches do one multiplication per step, so the time grows in proportion to $N$. (This is written $O(N)$, read "order $N$".) In practice, recursion is a little slower, because each function call takes some extra time.
+- **Memory:** The recursive function has $N$ calls on the stack at its deepest point, so its memory use grows in proportion to $N$. The loop needs only a few variables, however large $N$ is.
 
-```{r}
-# Finding factorial of an integer with recursion
+For the Fibonacci sequence, the naive recursive function needs far more time than a loop, because of its overlapping subproblems. With memoization, the recursive function becomes as fast as the loop.
 
-factorial_recursion <- function(n) {
-  
-  if (n == 1) return(1)    
-  print(Cstack_info())
-  return(n * factorial(n - 1)) 
-}
-factorial_recursion(5)
-```
+### Recursion in data science
 
-```{r}
-#| echo: false
-rm(list = ls())
-```
+Recursion is behind several methods used in data science. For example, **decision trees**, which you'll meet in STAT303 (in Python) and STAT301 (in R), are built by *recursive binary splitting*:
 
+1. Find the single split of the data, such as "income < 50,000", that best separates the outcomes.
+2. Apply the same procedure to each of the two resulting groups. Each group is a smaller instance of the same problem.
+3. Stop when a group is small enough, or can't be improved by splitting. This is the base case.
 
-```{r}
-# Finding factorial of an integer with iteration
-
-factorial_iteration <- function(n) {
-  fac <- 1
-  for (i in 1:n) {
-    fac <- fac*i
-    print(Cstack_info())
-  } 
-  return(fac)
-}
-factorial_iteration(5)
-```
-
-
-### Time Complexity
-
-* There are $O(N)$ recursive calls in our recursive approach, and each call uses $O(1)$ operations. Thus, the time complexity of factorial using recursion is $O(N)$.
-
-* There are $O(N)$ iterations of the loop in our iterative approach, so its time complexity is also $O(N)$.
-
-Though both the programs’ theoretical time complexity is the same, a recursive program will take more time to execute due to the overhead of function calls, which is much higher than that of iteration.
-
-### Space Complexity
-
-* In the recursive program, due to each recursive call, some memory gets allocated in the stack to store parameters and local variables. As there are $O(N)$ recursive calls, the space complexity using recursion is $O(N)$.
-
-* No extra memory gets allocated in the iterative program, so its space complexity is $O(1)$.
-
-
-### Strengths and Weaknesses of Recursion and Iteration
-
-#### Iteration
-
-**Strengths:**
-
-* Iteration can be used to repeatedly execute a set of statements without the overhead of function calls and without using stack memory.
-
-* Iteration is faster and more efficient than recursion.
-
-* It's easier to optimize iterative codes.
-
-**Weaknesses:**
-
-* In loops, we can go only in one direction, i.e., we can’t go or transfer data from the current state to the previous state that has already been executed.
-
-* It’s difficult to traverse trees/graphs using loops.
-
-#### Recursion
-
-**Strengths:**
-
-* It’s easier to code the solution using recursion when the solution of the current problem is dependent on the solution of smaller similar problems. 
-    
-* Recursive codes are smaller and easier to understand.
-
-* We can pass information to the next state in the form of parameters and return information to the previous state in the form of the return value.
-
-* It’s a lot easier to perform operations on trees and graphs using recursion.
-
-**Weaknesses:**
-
-* The simplicity of recursion comes at the cost of time and space efficiency.
-
-* It is much slower than iteration due to the overhead of function calls and control shift from one function to another.
-
-* It requires extra memory on the stack for each recursive call. This memory gets de-allocated when function execution is over.
-
-* It is difficult to optimize a recursive code, and they generally have higher time complexity than iterative codes due to overlapping sub-problems.
+The method is also called *greedy*: at each step, it picks the split that is best right now, without looking ahead to whether a different split would allow better splits later. So the two words describe different aspects of the method. *Greedy* describes how each split is chosen, and *recursive* describes how the procedure is repeated on smaller and smaller groups. (R's `rpart` package, which builds decision trees, is named after *recursive partitioning*.)
