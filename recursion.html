@@ -516,12 +516,12 @@ factorial_trace(4) returns 24</code></pre>
 <span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(<span class="fu">fib</span>(<span class="dv">25</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   user  system elapsed 
-  0.027   0.000   0.027 </code></pre>
+  0.044   0.000   0.044 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(<span class="fu">fib_loop</span>(<span class="dv">25</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   user  system elapsed 
-  0.003   0.000   0.002 </code></pre>
+  0.003   0.000   0.004 </code></pre>
 </div>
 </div>
 <p>The loop finishes almost instantly. The lesson is not that recursion is always slow: <code>factorial_rec()</code> makes only one call per step, and is fast. The problem is recursion that solves the same subproblems repeatedly.</p>
